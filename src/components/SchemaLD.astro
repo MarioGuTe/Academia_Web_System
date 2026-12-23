@@ -1,0 +1,211 @@
+---
+import business from '../content/data/business.json';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface ServiceSchemaInput {
+  name: string;
+  description: string;
+  url: string;
+  serviceType?: string;
+  priceCLP?: string;
+  priceUSD?: string;
+}
+
+export interface Props {
+  type?: 'home' | 'category' | 'service' | 'page';
+  pageUrl?: string;
+  service?: ServiceSchemaInput;
+  faqs?: FaqItem[];
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  type = 'home',
+  pageUrl = business.brand.domain + '/',
+  service,
+  faqs = [],
+  breadcrumbs = [],
+} = Astro.props;
+
+const DAY_MAP: Record<string, string> = {
+  Lunes: 'Monday',
+  Martes: 'Tuesday',
+  Miércoles: 'Wednesday',
+  Jueves: 'Thursday',
+  Viernes: 'Friday',
+  Sábado: 'Saturday',
+  Domingo: 'Sunday',
+};
+
+const openingHoursSpecification = business.hours.regular.map((entry) => ({
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: DAY_MAP[entry.day] ?? entry.day,
+  opens: entry.open,
+  closes: entry.close,
+}));
+
+const sameAs = [
+  business.social.instagram,
+  business.social.youtube,
+  business.social.tiktok,
+  business.social.facebook,
+  business.gbp.mapsUri,
+].filter(Boolean);
+
+const areaServed = business.nap.serviceAreas.map((area) => ({
+  '@type': area.toLowerCase().includes('online') ? 'Place' : 'AdministrativeArea',
+  name: area,
+}));
+
+const orgId = `${business.brand.domain}/#organization`;
+
+const musicSchoolEntity = {
+  '@type': ['MusicSchool', 'EducationalOrganization'],
+  '@id': orgId,
+  name: business.brand.name,
+  alternateName: business.brand.shortName,
+  url: `${business.brand.domain}/`,
+  email: business.brand.email,
+  telephone: business.nap.phoneDisplay,
+  foundingDate: business.brand.founded,
+  description: business.brand.description,
+  founder: {
+    '@type': 'Person',
+    name: business.brand.director,
+  },
+  areaServed,
+  knowsAbout: business.knowsAbout,
+  sameAs,
+  hasMap: business.gbp.mapsUri,
+  openingHoursSpecification,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: business.gbp.rating,
+    reviewCount: business.gbp.reviewCount,
+    bestRating: 5,
+    worstRating: 1,
+  },
+  review: business.featuredReviews.map((review) => ({
+    '@type': 'Review',
+    author: {
+      '@type': 'Person',
+      name: review.author,
+    },
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: review.rating,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    reviewBody: review.quote,
+  })),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: business.nap.phoneDisplay,
+    email: business.brand.email,
+    contactType: 'customer service',
+    availableLanguage: ['es'],
+  },
+};
+
+const graph: Record<string, unknown>[] = [];
+
+if (type === 'home') {
+  graph.push(musicSchoolEntity);
+  graph.push({
+    '@type': 'WebSite',
+    '@id': `${business.brand.domain}/#website`,
+    url: `${business.brand.domain}/`,
+    name: business.brand.name,
+    inLanguage: 'es-CL',
+    publisher: { '@id': orgId },
+  });
+} else {
+  graph.push({
+    '@type': 'EducationalOrganization',
+    '@id': orgId,
+    name: business.brand.name,
+    url: `${business.brand.domain}/`,
+    telephone: business.nap.phoneDisplay,
+    sameAs,
+  });
+}
+
+if (type === 'service' && service) {
+  const offers: Record<string, unknown>[] = [];
+  if (service.priceCLP) {
+    offers.push({
+      '@type': 'Offer',
+      priceCurrency: 'CLP',
+      description: service.priceCLP,
+      availability: 'https://schema.org/InStock',
+      url: service.url,
+    });
+  }
+  if (service.priceUSD) {
+    offers.push({
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      description: service.priceUSD,
+      availability: 'https://schema.org/InStock',
+      url: service.url,
+    });
+  }
+
+  graph.push({
+    '@type': 'Service',
+    '@id': `${service.url}#service`,
+    name: service.name,
+    description: service.description,
+    url: service.url,
+    serviceType: service.serviceType ?? 'Clases de jazz',
+    provider: { '@id': orgId },
+    areaServed,
+    ...(offers.length > 0 ? { offers } : {}),
+  });
+}
+
+if (faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+if (type !== 'home' && breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.url,
+    })),
+  });
+}
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

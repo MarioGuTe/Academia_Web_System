@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.wrangler/
+public/images/
+public/fonts/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.woff2
+*.mp3
+*.wav
+package-lock.json

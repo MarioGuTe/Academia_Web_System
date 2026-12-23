@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MusicalText from '../components/MusicalText';
+import business from '../content/data/business.json';
+---
+
+<BaseLayout
+  title="Academia de Jazz e Improvisación — Clases de Jazz Online, Santiago y Viña del Mar"
+  description="Academia de Jazz e Improvisación: clases de jazz online en vivo para Chile y países hispanohablantes, y clases presenciales con cita previa en Santiago y Viña del Mar. Método de Barry Harris."
+  canonicalPath="/"
+  schemaType="home"
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <p class="font-editorial-label text-xs uppercase text-accent mb-4">
+      Corte 1 · Cimiento Técnico Editorial v3.1
+    </p>
+    <h1 class="font-editorial-display text-5xl sm:text-7xl text-ink max-w-4xl">
+      {business.brand.name}
+    </h1>
+    <p class="mt-6 text-lg sm:text-xl text-ink/85 max-w-2xl leading-relaxed">
+      {business.brand.description}
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="editorial-card p-6 space-y-3">
+        <p class="font-editorial-label text-xs uppercase text-accent">
+          Prueba de tipografía local y MusicalText
+        </p>
+        <p class="text-sm uppercase tracking-wider text-ink/90">
+          EN MAYÚSCULAS PROTEGIDAS: <MusicalText text="B°7" /> →{' '}
+          <MusicalText text="G7" />, <MusicalText text="B♭7" />,{' '}
+          <MusicalText text="D♭7" />, <MusicalText text="E7" />
+        </p>
+        <p class="text-sm uppercase tracking-wider text-ink/90">
+          GRADOS MENORES: <MusicalText text="ii" /> – <MusicalText text="V7" /> –{' '}
+          <MusicalText text="IΔ7" /> · <MusicalText text="iii" /> ·{' '}
+          <MusicalText text="vi" /> · <MusicalText text="vii°" />
+        </p>
+      </article>
+
+      <article class="editorial-card p-6 space-y-3">
+        <p class="font-editorial-label text-xs uppercase text-accent">
+          Categorías espejo GBP ({business.categories.length})
+        </p>
+        <ul class="space-y-1.5 text-sm font-mono">
+          {
+            business.categories.map((cat) => (
+              <li class="flex justify-between gap-3 border-b border-ink/10 pb-1">
+                <span>{cat.gbpName}</span>
+                <span class="text-ink/60">{cat.services.length} serv.</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

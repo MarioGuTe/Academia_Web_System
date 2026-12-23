@@ -1,0 +1,204 @@
+{
+  "brand": {
+    "name": "Academia de Jazz e Improvisación",
+    "shortName": "Academia de Jazz",
+    "director": "Mario Gutiérrez Tello",
+    "tagline": "La teoría no se lee, se toca",
+    "methodology": "Método de Barry Harris",
+    "domain": "https://academiadejazz.cl",
+    "email": "academiadejazzbh@gmail.com",
+    "founded": "2024-04-24",
+    "description": "Academia de Jazz e Improvisación es una escuela de música especializada en clases de jazz online en vivo para Chile y países hispanohablantes, y clases presenciales con cita previa en Santiago y Viña del Mar. Enseñamos improvisación, armonía aplicada, lenguaje bebop y swing con el Método de Barry Harris, con un enfoque práctico desde el primer minuto."
+  },
+  "nap": {
+    "name": "Academia de Jazz e Improvisación",
+    "phoneDisplay": "+56 9 4264 2310",
+    "phoneLocal": "9 4264 2310",
+    "whatsappUrl": "https://wa.me/56942642310",
+    "serviceType": "Hybrid (Online Global en español + Presencial con cita previa)",
+    "serviceAreas": [
+      "Santiago, Región Metropolitana, Chile",
+      "Providencia, Región Metropolitana, Chile",
+      "Ñuñoa, Región Metropolitana, Chile",
+      "Las Condes, Región Metropolitana, Chile",
+      "Viña del Mar, Región de Valparaíso, Chile",
+      "Online en vivo para Chile, Latinoamérica, España y Estados Unidos"
+    ],
+    "regionCode": "CL"
+  },
+  "gbp": {
+    "mapsUri": "https://maps.google.com/maps?cid=8523049207091504730",
+    "newReviewUri": "https://search.google.com/local/writereview?placeid=ChIJ542CPnadX0URWibdxxj0R3Y",
+    "rating": 5.0,
+    "reviewCount": 18
+  },
+  "conversion": {
+    "calendlyDiagnosticUrl": "https://calendly.com/academiadejazzbh/reunion-academia-de-jazz",
+    "diagnosticRoute": "/diagnostico/",
+    "diagnosticLabel": "Agenda tu Sesión de Diagnóstico 1 a 1 (Costo $0)",
+    "paymentMethods": {
+      "chile": [
+        "Transferencia bancaria"
+      ],
+      "international": [
+        "PayPal",
+        "Western Union"
+      ]
+    }
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/academiadejazz/",
+    "youtube": "https://www.youtube.com/@academiadejazz",
+    "tiktok": "https://www.tiktok.com/@academiadejazz",
+    "facebook": "https://www.facebook.com/profile.php?id=61580142184084",
+    "whatsapp": "https://wa.me/56942642310"
+  },
+  "hours": {
+    "regular": [
+      {
+        "day": "Lunes",
+        "open": "09:00",
+        "close": "20:00"
+      },
+      {
+        "day": "Martes",
+        "open": "09:00",
+        "close": "20:00"
+      },
+      {
+        "day": "Miércoles",
+        "open": "09:00",
+        "close": "20:00"
+      },
+      {
+        "day": "Jueves",
+        "open": "09:00",
+        "close": "21:00"
+      },
+      {
+        "day": "Viernes",
+        "open": "09:00",
+        "close": "20:00"
+      },
+      {
+        "day": "Sábado",
+        "open": "10:00",
+        "close": "16:00"
+      }
+    ],
+    "online": "Todos los días de 09:00 a 22:30 (hora Chile)"
+  },
+  "knowsAbout": [
+    "Método de Barry Harris",
+    "Improvisación de jazz",
+    "Lenguaje bebop y hard bop",
+    "Armonía aplicada al jazz",
+    "Escala 6ta disminuida",
+    "Escalas bebop y reglas de semitonos",
+    "Guitarra jazz y comping",
+    "Piano jazz y voicings",
+    "Walking bass funcional"
+  ],
+  "categories": [
+    {
+      "id": "escuela-de-jazz",
+      "gbpName": "Escuela de música",
+      "isPrimary": true,
+      "slug": "/escuela-de-jazz/",
+      "services": [
+        "/sesion-diagnostico-jazz/",
+        "/clases-particulares-jazz-online/",
+        "/clases-jazz-santiago-vina-del-mar/",
+        "/clases-jazz-principiantes/",
+        "/soporte-express-jazz/",
+        "/clases-jazz-fin-de-semana/",
+        "/workshop-mecanismos-melodicos-nivel-1/",
+        "/workshop-mecanismos-melodicos-nivel-2/",
+        "/workshop-armonia-aplicada-jazz/",
+        "/workshop-armonia-menor-barry-harris/",
+        "/workshop-walking-bass-funcional/"
+      ]
+    },
+    {
+      "id": "formacion-avanzada-jazz",
+      "gbpName": "Conservatorio de música",
+      "isPrimary": false,
+      "slug": "/formacion-avanzada-jazz/",
+      "services": [
+        "/clases-jazz-intermedio-avanzado/"
+      ]
+    },
+    {
+      "id": "clases-guitarra-jazz",
+      "gbpName": "Instructor de guitarra",
+      "isPrimary": false,
+      "slug": "/clases-guitarra-jazz/",
+      "services": [
+        "/clases-guitarra-jazz-online/",
+        "/clases-guitarra-jazz-santiago-vina/",
+        "/comping-armonia-guitarra-jazz/"
+      ]
+    },
+    {
+      "id": "clases-piano-jazz",
+      "gbpName": "Instructor de piano",
+      "isPrimary": false,
+      "slug": "/clases-piano-jazz/",
+      "services": [
+        "/clases-piano-jazz-online/",
+        "/armonia-voicings-piano-barry-harris/"
+      ]
+    },
+    {
+      "id": "clases-improvisacion-jazz",
+      "gbpName": "Instructor de música",
+      "isPrimary": false,
+      "slug": "/clases-improvisacion-jazz/",
+      "services": [
+        "/improvisacion-jazz-vientos-instrumentos/",
+        "/clases-bajo-contrabajo-jazz/"
+      ]
+    },
+    {
+      "id": "clases-bateria-jazz",
+      "gbpName": "Escuela de batería",
+      "isPrimary": false,
+      "slug": "/clases-bateria-jazz/",
+      "services": [
+        "/clases-bateria-jazz-online-santiago/"
+      ]
+    }
+  ],
+  "featuredReviews": [
+    {
+      "author": "Bastián Millar González",
+      "rating": 5,
+      "quote": "Habiendo cursado 3 de los cursos, cada uno me ha hecho desarrollarme y crecer en distintos aspectos de mi instrumento dentro del jazz. Siento que finalmente pude adoptar el lenguaje del jazz en mi manera de tocar."
+    },
+    {
+      "author": "Victoria Moreno Nuñez",
+      "rating": 5,
+      "quote": "Muy buena experiencia tanto en workshops online como en clases presenciales. El método Barry Harris de la mano de Mario Gutiérrez me permitió entrar al mundo del jazz y la improvisación desde cero con el acordeón."
+    },
+    {
+      "author": "Juan Carlos Vergara Cuevas",
+      "rating": 5,
+      "quote": "Tomé clases presenciales, talleres online y clases personalizadas online. Destaco la metodología ordenada de Mario, la buena disposición y lo práctico del aprendizaje."
+    },
+    {
+      "author": "Ricardo Ibarra",
+      "rating": 5,
+      "quote": "Ofrece un método extremadamente claro, conciso y al grano. Se parte tocando jazz desde el primer día y las clases son muy amenas."
+    },
+    {
+      "author": "Ignacio Torres Valdés",
+      "rating": 5,
+      "quote": "Las clases son buenísimas, tanto grupales como individuales. El nivel de las clases está por sobre el nivel que he recibido en institutos o clases particulares sin un método específico."
+    },
+    {
+      "author": "Alonso Luarte",
+      "rating": 5,
+      "quote": "Comprender el lenguaje del swing y el bebop como herramienta para expresarse fueron pilares que me ayudaron muchísimo en mi formación."
+    }
+  ]
+}
