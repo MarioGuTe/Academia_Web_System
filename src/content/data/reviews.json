@@ -1,0 +1,136 @@
+{
+  "source": "Google Business Profile",
+  "averageRating": 5.0,
+  "totalCount": 18,
+  "mapsUri": "https://maps.google.com/maps?cid=8523049207091504730",
+  "newReviewUri": "https://search.google.com/local/writereview?placeid=ChIJ542CPnadX0URWibdxxj0R3Y",
+  "lastSynced": "2026-12-23",
+  "reviews": [
+    {
+      "author": "Moné Mané",
+      "rating": 5,
+      "date": "2026-12-18",
+      "featured": false,
+      "text": "Muy satisfactoria, he aprendido bastante y muy rápido con estas clases"
+    },
+    {
+      "author": "Victoria Moreno Nuñez",
+      "rating": 5,
+      "date": "2026-11-29",
+      "featured": true,
+      "text": "Totalmente recomendado.\nMuy buena experiencia tanto en workshops online (líneas melódicas) como en clases presenciales. El método Barry Harris de la mano de Mario Gutiérrez me permitió entrar al mundo del jazz y la improvisación desde cero con el acordeón, y he ido viendo avances progresivos de forma clara. Con todo lo anterior, se agradece la paciencia y la dedicación en cada clase."
+    },
+    {
+      "author": "Fernando ruiz",
+      "rating": 5,
+      "date": "2026-11-27",
+      "featured": false,
+      "text": "Muy buenas las clases y la forma de aprender que te enseñan los profesores, muy útil tanto en lo teórico como en lo práctico"
+    },
+    {
+      "author": "Daniel Fuentealba",
+      "rating": 5,
+      "date": "2026-11-25",
+      "featured": false,
+      "text": "Excelente metodología y pedagogía. Estudiar aquí ha sido un aporte enorme para mi crecimiento musical. Enriqueciendo un montón mi lenguaje a la hora de improvisar 🌟"
+    },
+    {
+      "author": "Juan Carlos Vergara Cuevas",
+      "rating": 5,
+      "date": "2026-11-11",
+      "featured": true,
+      "text": "Tomé clases en varias oportunidades en la academia. Unos meses presenciales, talleres online y luego clases personalizadas online. Destaco la metodología ordenada de Mario, la buena disposición y lo práctico del aprendizaje. Clase a clase siempre me quede con alguna herramienta para aplicar y jugar. Valoro la paciencia y la entrega."
+    },
+    {
+      "author": "Miguel A.",
+      "rating": 5,
+      "date": "2026-11-08",
+      "featured": true,
+      "text": "En la Academia de Jazz estuve estudiando 2 workshop, uno de Mecanismos Melódicos nivel 1, en donde estudiamos las reglas de la escala mayor con sus cromatismos, escala dominante y sus cromatismos, movimientos con arpegios, triadas, tétradas, movimientos de tresillos, pivotes, y un sin número de recursos que luego aplicaríamos a una base blues.\nY el 2do workshop de Armonía Funcional nivel 1, estudiamos las 4 escalas de acordes de 8 notas, escala Mayor 6°, menor 6°, escala dominante disminuida y la escala disminuida con sus voicing que se forman de manera horizontal, entre otras cosas, con lo cuál tuvimos acceso a practicar una rutina de 11 acordes y un mundo lleno de colores en lo que respecta al movimientos de voces. Al final aplicamos todo lo aprendido en crear una interpretación para el tema \"There will never be another you\".\nTodo lo que estudiamos lo aplicamos inmediatamemte al instrumento y desde la mirada del maravilloso universo del método de barry harris.\nSin lugar a dudas, es muy recomendable para quienes se interesen en profundizar sus comocimientos sobre armonía y recursos para tocar, y además diversificar sus movimientos en su instrumento, en mi caso el de la guitarra. Es una tremenda introducción a géneros como blues jazz que el profesor Mario Gutiérrez enseña de manera simple y didáctica.\n100% Recomendado!"
+    },
+    {
+      "author": "Bastián Millar González",
+      "rating": 5,
+      "date": "2026-11-05",
+      "featured": true,
+      "text": "Se aprende un montón de los cursos. Habiendo cursado 3 de ellos, puedo decir que cada uno me ha hecho desarrollarme y crecer en distintos aspectos de mi instrumento dentro del jazz. Las clases son muy amenas e interesantes, pues con cada una sentí que me llevaba un nuevo aprendizaje, lo que a su vez me entusiasmaba para seguir practicando y aplicando lo aprendido. Además, el aprendizaje no termina al finalizar los cursos, pues ya teniendo las herramientas uno sigue encontrando maneras creativas de utilizarlas. Gracias a estos cursos siento que finalmente pude adoptar el lenguaje del jazz en mi manera de tocar, pensar en dicho lenguaje y también reconocerlo al escuchar a otros músicos."
+    },
+    {
+      "author": "Francisco Acevedo Alvarado",
+      "rating": 5,
+      "date": "2026-11-05",
+      "featured": false,
+      "text": "Muy buenos los talleres y súper entendible el contenido."
+    },
+    {
+      "author": "Eduardo Knüst",
+      "rating": 5,
+      "date": "2026-11-05",
+      "featured": false,
+      "text": "Yo estuve por meses aprendiendo y lo pasé increíble. Las enseñanzas fueron muy completas y entendí conceptos nuevos que no habría alcanzado si no hubiese sido por entrar a esta academia por el tiempo que estuve. Full recomendado!"
+    },
+    {
+      "author": "alvaro arroyo",
+      "rating": 5,
+      "date": "2026-11-05",
+      "featured": false,
+      "text": "100% recomendable. Se avanza de manera estructurada, ordenada, con registros de las clases para consultar y repasar cuando quieras. Se aplica improvisación desde el primer minuto."
+    },
+    {
+      "author": "vicente perez",
+      "rating": 5,
+      "date": "2026-11-04",
+      "featured": false,
+      "text": "Excelente metodología implementada para aprender el lenguaje jazz, academia 10/10"
+    },
+    {
+      "author": "Profesor Edgar",
+      "rating": 5,
+      "date": "2026-11-04",
+      "featured": false,
+      "text": "Fue una de las mejores formas de aprender el lenguaje del jazz con el método de barry ,de la mano de grandes colegas expertos en esa metodología, aconsejo y recomiendo a los profesionales."
+    },
+    {
+      "author": "Alonso Luarte",
+      "rating": 5,
+      "date": "2026-11-03",
+      "featured": false,
+      "text": "Academia de jazz ha sido de las instancias más enriquecedoras en el proceso de formación tanto musical como en cuanto a generar comunidad y lazos humanos entre músicos. Paralelamente al estudio de técnica y armonía, comprender el lenguaje del swing y el bebop como herramienta para expresarse, fueron pilares que me ayudaron muchísimo en mi formación. Ojalá la academia pueda seguir contribuyendo a la carrera de más músicos interesados en sacar su máximo potencial. 🙌🏼"
+    },
+    {
+      "author": "Joaquin Pizarro Schmied",
+      "rating": 5,
+      "date": "2026-11-01",
+      "featured": false,
+      "text": "llevo un año en la academia y ha sido un lugar excelente para aprender la improvisación desde un lugar distinto, de una manera ordenada y que te entrega infinitas posibilidades."
+    },
+    {
+      "author": "Ricardo Ibarra",
+      "rating": 5,
+      "date": "2026-11-01",
+      "featured": true,
+      "text": "Primer curso que tomo que vale tanto la pena!, después de varios intentos fallidos buscando un buen curso de jazz llegué a éste y quedé maravillado. Ofrece un método extremadamente claro, conciso y al grano. Se parte tocando jazz desde el primer día y las clases son muy amenas. Lo recomiendo 100%"
+    },
+    {
+      "author": "Nico abstrakt",
+      "rating": 5,
+      "date": "2026-10-31",
+      "featured": false,
+      "text": "Muy buen espacio de aprendizaje, personalizado y amable, agradecido del proceso que realizamos construyendo lenguaje jazz en el acordeón"
+    },
+    {
+      "author": "Pablo Jara Núñez",
+      "rating": 5,
+      "date": "2026-10-29",
+      "featured": false,
+      "text": "Estoy desde hace más de un año participando de distintas instancias, y recomiendo plenamente la experiencia, ya sea para aprender aspectos específicos del jazz a través de diversos Workshop, o a través de un programa personalizado que prioriza fuertemente el lado práctico propio de esa metodología; por mi parte ha sido una gran experiencia de aprendizaje que me ha permitido cambiar mi perspectiva de ver la música, y de esta manera, me ha abierto a una nueva forma de incorporarla a mi vida cotidiana."
+    },
+    {
+      "author": "Ignacio Torres Valdés",
+      "rating": 5,
+      "date": "2026-10-29",
+      "featured": true,
+      "text": "Las clases son buenísimas, tanto grupales como individuales. Cultivan un método muy práctico para entender y mejorar en tu instrumento, y la verdad el nivel de las clases está por sobre el nivel que he recibido en institutos o clases particulares sin un método específico. Lo recomiendo totalmente, para aprender lenguaje musical y mejorar la relación que uno tiene con la música y su instrumento."
+    }
+  ]
+}

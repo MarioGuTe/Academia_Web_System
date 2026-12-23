@@ -1,5 +1,6 @@
 ---
 import business from '../content/data/business.json';
+import reviewsData from '../content/data/reviews.json';
 
 export interface FaqItem {
   question: string;
@@ -89,25 +90,28 @@ const musicSchoolEntity = {
   openingHoursSpecification,
   aggregateRating: {
     '@type': 'AggregateRating',
-    ratingValue: business.gbp.rating,
-    reviewCount: business.gbp.reviewCount,
+    ratingValue: reviewsData.averageRating,
+    reviewCount: reviewsData.totalCount,
     bestRating: 5,
     worstRating: 1,
   },
-  review: business.featuredReviews.map((review) => ({
-    '@type': 'Review',
-    author: {
-      '@type': 'Person',
-      name: review.author,
-    },
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: review.rating,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    reviewBody: review.quote,
-  })),
+  review: reviewsData.reviews
+    .filter((review) => review.featured)
+    .map((review) => ({
+      '@type': 'Review',
+      author: {
+        '@type': 'Person',
+        name: review.author,
+      },
+      datePublished: review.date,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: review.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      reviewBody: review.text,
+    })),
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: business.nap.phoneDisplay,
