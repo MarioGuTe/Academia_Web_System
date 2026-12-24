@@ -12,6 +12,7 @@ interface Review {
 const allReviews = reviewsData.reviews as Review[];
 const featuredReviews = allReviews.filter((r) => r.featured);
 const extraReviews = allReviews.filter((r) => !r.featured);
+const orderedReviews = [...featuredReviews, ...extraReviews];
 const ratingFormatted = reviewsData.averageRating.toFixed(1);
 const totalCount = reviewsData.totalCount;
 
@@ -99,17 +100,20 @@ function renderStars(rating: number): string {
       </div>
     </div>
 
-    <!-- 6 reseñas destacadas (scroll horizontal suave en móvil, grid en escritorio) -->
+    <!-- Carrusel horizontal nativo (1 móvil, 2 tablet, 3 escritorio) -->
     <div
-      class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5"
+      class="reviews-track flex items-start overflow-x-auto gap-5 pb-2 scroll-smooth"
       role="list"
-      aria-label="Reseñas destacadas"
+      aria-label="Carrusel de reseñas de estudiantes"
+      tabindex="0"
+      data-reviews-track
     >
       {
-        featuredReviews.map((review) => (
+        orderedReviews.map((review, index) => (
           <article
             role="listitem"
-            class="editorial-card snap-start shrink-0 w-[85vw] max-w-sm sm:w-auto sm:max-w-none p-5 flex flex-col justify-between gap-4"
+            class="editorial-card shrink-0 snap-start w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] min-h-[15rem] p-5 flex flex-col justify-between gap-4"
+            data-review-card
           >
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
@@ -126,9 +130,22 @@ function renderStars(rating: number): string {
                   {formatDate(review.date)}
                 </time>
               </div>
-              <p class="text-sm text-ink/90 leading-relaxed whitespace-pre-line">
+              <p
+                id={`resena-texto-${index}`}
+                class="text-sm text-ink/90 leading-relaxed whitespace-pre-line line-clamp-5"
+                data-review-text
+              >
                 {review.text}
               </p>
+              <button
+                type="button"
+                class="hidden font-editorial-label text-[11px] uppercase text-accent hover:text-ink underline underline-offset-4 transition-colors cursor-pointer"
+                aria-expanded="false"
+                aria-controls={`resena-texto-${index}`}
+                data-review-toggle
+              >
+                Leer completa
+              </button>
             </div>
 
             <footer class="pt-3 border-t border-ink/10 flex items-center justify-between gap-2">
@@ -142,101 +159,208 @@ function renderStars(rating: number): string {
       }
     </div>
 
-    <!-- Resto de reseñas desplegable sin librerías externas -->
-    {
-      extraReviews.length > 0 && (
-        <div class="mt-6">
-          <div
-            id="resenas-extra-grid"
-            class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-6"
-            role="list"
-            aria-label="Más reseñas de estudiantes"
+    <!-- Controles del carrusel y enlaces verificables -->
+    <div class="mt-6 pt-4 border-t border-ink/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center gap-2">
+          <button
+            type="button"
+            class="border-2 border-ink bg-card w-10 h-10 inline-flex items-center justify-center text-ink hover:bg-ink hover:text-paper disabled:opacity-35 disabled:hover:bg-card disabled:hover:text-ink disabled:cursor-not-allowed transition-colors cursor-pointer"
+            aria-label="Reseña anterior"
+            data-reviews-prev
           >
-            {extraReviews.map((review) => (
-              <article
-                role="listitem"
-                class="editorial-card p-5 flex flex-col justify-between gap-4"
-              >
-                <div class="space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <span
-                      class="text-accent text-sm leading-none tracking-tight"
-                      aria-label={`${review.rating} de 5 estrellas`}
-                    >
-                      {renderStars(review.rating)}
-                    </span>
-                    <time
-                      datetime={review.date}
-                      class="font-editorial-label text-[11px] uppercase text-ink/55"
-                    >
-                      {formatDate(review.date)}
-                    </time>
-                  </div>
-                  <p class="text-sm text-ink/90 leading-relaxed whitespace-pre-line">
-                    {review.text}
-                  </p>
-                </div>
-
-                <footer class="pt-3 border-t border-ink/10 flex items-center justify-between gap-2">
-                  <span class="font-semibold text-sm text-ink">{review.author}</span>
-                  <span class="font-editorial-label text-[10px] uppercase text-ink/55">
-                    Google
-                  </span>
-                </footer>
-              </article>
-            ))}
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-ink/15">
-            <button
-              type="button"
-              id="toggle-all-reviews"
-              aria-expanded="false"
-              aria-controls="resenas-extra-grid"
-              data-total={totalCount}
-              class="self-start border-2 border-ink bg-card px-5 py-2.5 font-editorial-label text-xs uppercase text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-              Ver las {totalCount} reseñas
-            </button>
-
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a
-                href={reviewsData.mapsUri}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-editorial-label text-xs uppercase text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent transition-colors"
-              >
-                Ver todas en Google Maps
-              </a>
-              <a
-                href={reviewsData.newReviewUri}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-editorial-label text-xs uppercase text-ink underline decoration-ink/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors"
-              >
-                Dejar una reseña
-              </a>
-            </div>
-          </div>
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="border-2 border-ink bg-card w-10 h-10 inline-flex items-center justify-center text-ink hover:bg-ink hover:text-paper disabled:opacity-35 disabled:hover:bg-card disabled:hover:text-ink disabled:cursor-not-allowed transition-colors cursor-pointer"
+            aria-label="Siguiente reseña"
+            data-reviews-next
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
         </div>
-      )
-    }
+        <p
+          class="font-editorial-label text-xs uppercase text-ink/70 tabular-nums"
+          aria-live="polite"
+          data-reviews-status
+        >
+          1–{Math.min(3, orderedReviews.length)} de {orderedReviews.length}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a
+          href={reviewsData.mapsUri}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-editorial-label text-xs uppercase text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent transition-colors"
+        >
+          Ver todas en Google Maps
+        </a>
+        <a
+          href={reviewsData.newReviewUri}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-editorial-label text-xs uppercase text-ink underline decoration-ink/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors"
+        >
+          Dejar una reseña
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
-<script>
-  const btn = document.getElementById('toggle-all-reviews');
-  const grid = document.getElementById('resenas-extra-grid');
+<style>
+  .reviews-track {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
 
-  if (btn && grid) {
-    const total = btn.getAttribute('data-total') ?? '18';
-    btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      const next = !expanded;
-      btn.setAttribute('aria-expanded', String(next));
-      grid.classList.toggle('hidden', !next);
-      grid.classList.toggle('grid', next);
-      btn.textContent = next ? 'Mostrar solo destacadas' : `Ver las ${total} reseñas`;
+  .reviews-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('[data-reviews-strip]');
+
+  if (strip) {
+    const track = strip.querySelector<HTMLElement>('[data-reviews-track]');
+    const prevBtn = strip.querySelector<HTMLButtonElement>('[data-reviews-prev]');
+    const nextBtn = strip.querySelector<HTMLButtonElement>('[data-reviews-next]');
+    const status = strip.querySelector<HTMLElement>('[data-reviews-status]');
+    const cards = Array.from(strip.querySelectorAll<HTMLElement>('[data-review-card]'));
+    const total = cards.length;
+
+    const getGapPx = () => {
+      if (!track) return 20;
+      const styles = window.getComputedStyle(track);
+      const parsed = parseFloat(styles.columnGap || styles.gap || '20');
+      return Number.isNaN(parsed) ? 20 : parsed;
+    };
+
+    const getStepPx = () => {
+      const firstCard = cards[0];
+      if (!firstCard) return 0;
+      return firstCard.getBoundingClientRect().width + getGapPx();
+    };
+
+    const getVisibleCount = () => {
+      if (!track || cards.length === 0) return 1;
+      const step = getStepPx();
+      if (step <= 0) return 1;
+      return Math.max(1, Math.min(total, Math.round((track.clientWidth + getGapPx()) / step)));
+    };
+
+    const updateControls = () => {
+      if (!track || total === 0) return;
+      const step = getStepPx();
+      const visible = getVisibleCount();
+      const maxIndex = Math.max(0, total - visible);
+      const currentIndex = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+      const clampedStart = Math.max(0, Math.min(maxIndex, currentIndex));
+      const rangeStart = clampedStart + 1;
+      const rangeEnd = Math.min(total, clampedStart + visible);
+
+      if (status) {
+        status.textContent =
+          rangeStart === rangeEnd
+            ? `${rangeStart} de ${total}`
+            : `${rangeStart}–${rangeEnd} de ${total}`;
+      }
+
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 2;
+      if (nextBtn) {
+        nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+      }
+    };
+
+    const updateClampButtons = () => {
+      cards.forEach((card) => {
+        const textEl = card.querySelector<HTMLElement>('[data-review-text]');
+        const toggleBtn = card.querySelector<HTMLButtonElement>('[data-review-toggle]');
+        if (!textEl || !toggleBtn) return;
+
+        const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        if (isExpanded) {
+          toggleBtn.classList.remove('hidden');
+          return;
+        }
+
+        const isOverflowing = textEl.scrollHeight > textEl.clientHeight + 2;
+        toggleBtn.classList.toggle('hidden', !isOverflowing);
+      });
+    };
+
+    cards.forEach((card) => {
+      const textEl = card.querySelector<HTMLElement>('[data-review-text]');
+      const toggleBtn = card.querySelector<HTMLButtonElement>('[data-review-toggle]');
+      if (!textEl || !toggleBtn) return;
+
+      toggleBtn.addEventListener('click', () => {
+        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        const next = !expanded;
+        toggleBtn.setAttribute('aria-expanded', String(next));
+        textEl.classList.toggle('line-clamp-5', !next);
+        toggleBtn.textContent = next ? 'Ver menos' : 'Leer completa';
+      });
     });
+
+    prevBtn?.addEventListener('click', () => {
+      if (!track) return;
+      const step = getStepPx() * getVisibleCount();
+      track.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (!track) return;
+      const step = getStepPx() * getVisibleCount();
+      track.scrollBy({ left: step, behavior: 'smooth' });
+    });
+
+    let scrollTick = 0;
+    track?.addEventListener(
+      'scroll',
+      () => {
+        if (scrollTick) return;
+        scrollTick = window.requestAnimationFrame(() => {
+          updateControls();
+          scrollTick = 0;
+        });
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('resize', () => {
+      updateControls();
+      updateClampButtons();
+    });
+
+    updateControls();
+    updateClampButtons();
   }
 </script>
