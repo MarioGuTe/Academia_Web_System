@@ -8,8 +8,8 @@ modality:
   - "Workshop grupal online en vivo"
   - "Ediciones presenciales en Santiago"
 level: "Intermedio a Avanzado"
-priceClp: "Consultar cohorte (CLP)"
-priceUsd: "Consultar cohorte (USD)"
+priceClp: "Consultar calendario y valores (CLP)"
+priceUsd: "Consultar calendario y valores (USD)"
 duration: "Ciclo grupal semanal + guías PDF"
 summary: "El Workshop Armonía Menor (Barry Harris) resuelve de forma clara y musical cómo improvisar y acompañar en tonalidades menores, aplicando la escala menor 6ta disminuida y las cadencias iiø7–V7–i sobre blues menor y estándares."
 whatYouLearn:
@@ -36,7 +36,7 @@ faqs:
   - question: "¿Es apto para guitarra, piano, vientos y bajo?"
     answer: "Sí. El material está escrito en lenguaje musical claro y se adapta a cualquier instrumento."
   - question: "¿Cuándo comienza la próxima edición?"
-    answer: "Agenda tu Sesión de Diagnóstico gratuita o escríbenos por WhatsApp para conocer las próximas fechas online y presenciales."
+    answer: "Agenda tu Sesión de Diagnóstico gratuita o escríbenos por WhatsApp para consultar el calendario de las próximas fechas de inicio."
 ---
 
 Las tonalidades menores tienen un carácter emocional único en el jazz, desde el blues menor hasta baladas y clásicos del hard bop. Sin embargo, cuando se abordan con listas de escalas separadas, las frases pierden coherencia.

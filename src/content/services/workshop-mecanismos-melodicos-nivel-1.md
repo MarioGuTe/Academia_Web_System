@@ -8,8 +8,8 @@ modality:
   - "Workshop grupal online en vivo"
   - "Apto para todos los instrumentos"
 level: "Principiante a Intermedio"
-priceClp: "Consultar cohorte (CLP)"
-priceUsd: "Consultar cohorte (USD)"
+priceClp: "Consultar calendario y valores (CLP)"
+priceUsd: "Consultar calendario y valores (USD)"
 duration: "Ciclo grupal semanal en vivo + guías PDF"
 summary: "El Workshop Mecanismos Melódicos Nivel 1 es un taller grupal online en vivo donde aprendes el vocabulario melódico esencial del bebop según el Método de Barry Harris y lo aplicas directamente sobre un blues y estándares."
 whatYouLearn:
@@ -33,9 +33,9 @@ faqs:
   - question: "¿Las clases quedan grabadas si falto a una sesión?"
     answer: "Sí. Todas las sesiones se dictan en vivo y cuentan con registro y material PDF de apoyo para que puedas repasar a tu ritmo."
   - question: "¿Cuándo abre la próxima cohorte?"
-    answer: "Abrimos cohortes periódicas durante el año. Agenda tu Sesión de Diagnóstico gratuita o escríbenos por WhatsApp para conocer la fecha de inicio y reservar tu cupo."
+    answer: "Abrimos cohortes periódicas durante el año. Agenda tu Sesión de Diagnóstico gratuita o escríbenos por WhatsApp para consultar el calendario de las próximas fechas de inicio y reservar tu cupo."
   - question: "¿Qué medios de pago aceptan para los workshops?"
-    answer: "Transferencia bancaria en Chile, y PayPal o Western Union para estudiantes internacionales."
+    answer: "Transferencia bancaria, Mercado Pago y tarjetas de crédito o débito en Chile, y PayPal o Western Union para estudiantes internacionales."
 ---
 
 Este es nuestro taller grupal insignia para construir las bases reales del fraseo bebop. En lugar de acumular teoría suelta, cada semana sumas un recurso melódico concreto y lo llevas de inmediato a una base real de blues y estándares.

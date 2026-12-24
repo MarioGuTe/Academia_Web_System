@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MusicalText from '../components/MusicalText';
+import Dim7Demo from '../components/Dim7Demo';
 import ReviewsStrip from '../components/ReviewsStrip.astro';
-import business from '../content/data/business.json';
+import business from '../data/business.json';
 
 const existingCategories = new Set(
   (await getCollection('categories')).map((cat) => `/${cat.slug}/`)
@@ -69,6 +70,10 @@ const existingCategories = new Set(
         </ul>
       </article>
     </div>
+  </section>
+
+  <section id="demo-barry-harris" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-16">
+    <Dim7Demo client:visible />
   </section>
 
   <ReviewsStrip />

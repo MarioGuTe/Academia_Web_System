@@ -8,9 +8,9 @@ modality:
   - "Online en vivo (Zoom / Google Meet)"
   - "Chile, Latinoamérica, España y EE. UU."
 level: "Principiante, Intermedio y Avanzado"
-priceClp: "Desde $100.000 CLP / mes (ref.)"
-priceUsd: "Desde $110 USD / mes (ref.)"
-duration: "Sesiones semanales de 60 minutos"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes (60 minutos cada una)"
 summary: "Las clases particulares de jazz online en vivo te ofrecen un plan de estudio 1 a 1 adaptado a tu instrumento, horario y repertorio, aplicando el Método de Barry Harris desde el primer minuto."
 whatYouLearn:
   - "Construcción de líneas bebop claras usando las reglas de semitonos en escalas mayor, menor y dominante."
@@ -34,7 +34,7 @@ faqs:
   - question: "¿Queda registro de las clases para estudiar durante la semana?"
     answer: "Sí. Contamos con material de apoyo claro y registros de sesión para que puedas repasar cada frase, ejercicio y estándar entre una clase y otra."
   - question: "¿Cómo se realizan los pagos si vivo fuera de Chile?"
-    answer: "En Chile recibimos transferencia bancaria en pesos chilenos. Desde el extranjero puedes pagar en dólares mediante PayPal o Western Union."
+    answer: "En Chile recibimos transferencia bancaria, Mercado Pago y tarjetas de crédito o débito en pesos chilenos. Desde el extranjero puedes pagar en dólares mediante PayPal o Western Union."
   - question: "¿Cuál es el primer paso para comenzar?"
     answer: "Agenda tu Sesión de Diagnóstico 1 a 1 a costo $0 para escucharte tocar, acordar horario y definir tu plan semanal."
 ---

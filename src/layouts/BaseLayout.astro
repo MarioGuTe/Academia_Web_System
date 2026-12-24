@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import business from '../content/data/business.json';
+import business from '../data/business.json';
 import SchemaLD, {
   type BreadcrumbItem,
   type FaqItem,
@@ -16,6 +16,7 @@ export interface Props {
   faqs?: FaqItem[];
   breadcrumbs?: BreadcrumbItem[];
   noindex?: boolean;
+  minimalHeader?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   faqs = [],
   breadcrumbs = [],
   noindex = false,
+  minimalHeader = false,
 } = Astro.props;
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? business.brand.domain;
@@ -35,12 +37,10 @@ const canonicalUrl = `${siteBase}${normalizedPath}`;
 const phoneHref = `tel:${business.nap.phoneDisplay.replace(/\s+/g, '')}`;
 
 const navItems = [
-  { label: 'Escuela', href: '/escuela-de-jazz/' },
-  { label: 'Guitarra', href: '/clases-guitarra-jazz/' },
-  { label: 'Piano', href: '/clases-piano-jazz/' },
-  { label: 'Improvisación', href: '/clases-improvisacion-jazz/' },
-  { label: 'Batería', href: '/clases-bateria-jazz/' },
-  { label: 'Avanzado', href: '/formacion-avanzada-jazz/' },
+  { label: 'Inicio', href: '/' },
+  { label: 'Programas', href: '/escuela-de-jazz/' },
+  { label: 'Método Barry Harris', href: '/metodo-barry-harris/' },
+  { label: 'Recursos', href: '/recursos/' },
 ];
 
 const socialLinks = [
@@ -118,60 +118,67 @@ const socialLinks = [
             </span>
           </a>
 
-          <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-5">
-            {
-              navItems.map((item) => (
-                <a
-                  href={item.href}
-                  class="font-editorial-label text-xs uppercase text-ink/85 hover:text-accent transition-colors whitespace-nowrap"
-                >
-                  {item.label}
-                </a>
-              ))
-            }
-          </nav>
-
-          <div class="hidden sm:flex items-center gap-3 shrink-0">
+          {minimalHeader ? (
             <a
-              href={business.conversion.calendlyDiagnosticUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="bg-accent text-card font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-ink transition-colors whitespace-nowrap"
+              href="/"
+              class="font-editorial-label text-xs uppercase text-ink hover:text-accent transition-colors whitespace-nowrap"
             >
-              Diagnóstico $0
+              ← Volver al inicio
             </a>
-          </div>
-
-          <details class="lg:hidden relative">
-            <summary
-              class="list-none cursor-pointer border border-ink px-3 py-1.5 font-editorial-label text-xs uppercase hover:bg-ink hover:text-paper transition-colors select-none"
-              aria-label="Abrir menú"
-            >
-              Menú
-            </summary>
-            <div class="absolute right-0 mt-2 w-64 bg-card border-2 border-ink p-4 shadow-lg z-40">
-              <nav aria-label="Navegación móvil" class="flex flex-col gap-3">
+          ) : (
+            <>
+              <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-6">
                 {
                   navItems.map((item) => (
                     <a
                       href={item.href}
-                      class="font-editorial-label text-xs uppercase text-ink hover:text-accent border-b border-ink/15 pb-2"
+                      class="font-editorial-label text-xs uppercase text-ink/85 hover:text-accent transition-colors whitespace-nowrap"
                     >
                       {item.label}
                     </a>
                   ))
                 }
+              </nav>
+
+              <div class="hidden sm:flex items-center gap-3 shrink-0">
                 <a
-                  href={business.conversion.calendlyDiagnosticUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mt-1 bg-accent text-card text-center font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-ink transition-colors"
+                  href={business.conversion.diagnosticRoute}
+                  class="bg-accent text-card font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-ink transition-colors whitespace-nowrap"
                 >
                   Diagnóstico $0
                 </a>
-              </nav>
-            </div>
-          </details>
+              </div>
+
+              <details class="lg:hidden relative">
+                <summary
+                  class="list-none cursor-pointer border border-ink px-3 py-1.5 font-editorial-label text-xs uppercase hover:bg-ink hover:text-paper transition-colors select-none"
+                  aria-label="Abrir menú"
+                >
+                  Menú
+                </summary>
+                <div class="absolute right-0 mt-2 w-64 bg-card border-2 border-ink p-4 shadow-lg z-40">
+                  <nav aria-label="Navegación móvil" class="flex flex-col gap-3">
+                    {
+                      navItems.map((item) => (
+                        <a
+                          href={item.href}
+                          class="font-editorial-label text-xs uppercase text-ink hover:text-accent border-b border-ink/15 pb-2"
+                        >
+                          {item.label}
+                        </a>
+                      ))
+                    }
+                    <a
+                      href={business.conversion.diagnosticRoute}
+                      class="mt-1 bg-accent text-card text-center font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-ink transition-colors"
+                    >
+                      Diagnóstico $0
+                    </a>
+                  </nav>
+                </div>
+              </details>
+            </>
+          )}
         </div>
       </div>
     </header>

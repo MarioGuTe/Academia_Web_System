@@ -8,8 +8,8 @@ modality:
   - "Workshop grupal online en vivo"
   - "Para bajistas, contrabajistas, guitarristas y pianistas"
 level: "Principiante con bases a Intermedio"
-priceClp: "Consultar cohorte (CLP)"
-priceUsd: "Consultar cohorte (USD)"
+priceClp: "Consultar calendario y valores (CLP)"
+priceUsd: "Consultar calendario y valores (USD)"
 duration: "Ciclo grupal semanal + guías PDF"
 summary: "El Workshop Walking Bass Funcional te enseña a construir líneas de bajo en negras con pulso firme, conexión armónica clara y sentido melódico sobre blues y estándares de jazz, sin memorizar patrones rígidos."
 whatYouLearn:
@@ -37,7 +37,7 @@ faqs:
   - question: "¿Trabajamos sobre estándares reales?"
     answer: "Sí. Desde la primera sesión construyes líneas sobre blues y progresiones de estándares clásicos."
   - question: "¿Cómo reservo cupo para la próxima cohorte?"
-    answer: "Agenda tu Sesión de Diagnóstico gratuita o escríbenos por WhatsApp para recibir fechas y valores."
+    answer: "Agenda tu Sesión de Diagnóstico gratuita o escríbenos por WhatsApp para consultar el calendario de las próximas fechas de inicio y valores."
 ---
 
 En el jazz, el *walking bass* es mucho más que marcar la tónica de cada acorde: es la columna vertebral que define el tiempo de la banda y guía a los solistas a través de la forma del tema.

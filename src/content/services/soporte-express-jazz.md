@@ -7,8 +7,8 @@ categorySlug: "escuela-de-jazz"
 modality:
   - "Online en vivo (Zoom / Google Meet)"
 level: "Todos los niveles"
-priceClp: "$30.000 CLP / sesión (ref.)"
-priceUsd: "$35 USD / sesión (ref.)"
+priceClp: "$30.000 CLP / sesión"
+priceUsd: "$35 USD / sesión"
 duration: "Sesión única de 60 minutos"
 summary: "El Soporte Express de Improvisación y Armonía es una sesión puntual 1 a 1 pensada para resolver una duda específica, destrabar un estándar o preparar una audición sin comprometerte a un plan mensual."
 whatYouLearn:
@@ -28,13 +28,13 @@ musicalFocus:
     - "G7 / B♭7 / D♭7 / E7"
 faqs:
   - question: "¿Puedo tomar una sola sesión sin contratar un plan mensual?"
-    answer: "Sí. El Soporte Express está diseñado justamente para consultas puntuales, sin matrícula ni compromiso recurrente."
+    answer: "Sí. El Soporte Express no requiere sesión de diagnóstico previa ni plan mensual; solo debes realizar el pago con anterioridad para confirmar tu horario."
   - question: "¿Puedo enviar antes el estándar o las dudas que quiero trabajar?"
     answer: "Sí. Al confirmar tu horario puedes compartirnos el tema, tu grabación o las preguntas puntuales para aprovechar al máximo los 60 minutos."
   - question: "¿Sirve para cualquier instrumento?"
     answer: "Sí, trabajamos tanto lenguaje melódico como armonía aplicada para guitarra, piano, vientos, bajo y otros instrumentos."
   - question: "¿Cómo se paga la sesión?"
-    answer: "Por transferencia bancaria si estás en Chile, o mediante PayPal y Western Union si te conectas desde otro país."
+    answer: "Por transferencia bancaria, Mercado Pago o tarjeta de crédito/débito si estás en Chile, o mediante PayPal y Western Union si te conectas desde otro país."
 ---
 
 A veces no necesitas empezar un curso desde cero, sino una mirada experta que escuche cómo estás tocando un tema y te muestre en una hora el ajuste exacto que destraba tu estudio.

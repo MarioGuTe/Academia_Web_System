@@ -8,9 +8,9 @@ modality:
   - "Presencial con cita previa (Santiago y Viña del Mar)"
   - "Opción híbrida con apoyo online"
 level: "Principiante, Intermedio y Avanzado"
-priceClp: "Desde $110.000 CLP / mes (ref.)"
-priceUsd: "Desde $120 USD / mes (ref.)"
-duration: "Sesiones de 60 minutos con cita previa"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes (60 minutos cada una)"
 summary: "Las clases de jazz presenciales en Santiago y Viña del Mar te permiten estudiar improvisación, sonido y swing cara a cara con tu profesor, tocando en vivo sobre el Método de Barry Harris."
 whatYouLearn:
   - "Trabajo directo de sonido, dinámica, ataque y proyección acústica en sala."
@@ -31,13 +31,13 @@ musicalFocus:
     - "V7"
 faqs:
   - question: "¿Dónde se realizan las clases presenciales?"
-    answer: "Realizamos sesiones presenciales con cita previa en Santiago (sector Barrio Lastarria y comunas céntricas) y en Viña del Mar. Coordinamos la ubicación exacta al agendar tras tu diagnóstico."
+    answer: "Realizamos sesiones presenciales con cita previa en Santiago Centro (sector Barrio Lastarria) y en Viña del Mar (sector Mall Marina Arauco). Coordinamos la ubicación exacta al agendar tras tu diagnóstico."
   - question: "¿Puedo pasar a modalidad online si una semana no puedo asistir presencialmente?"
     answer: "Sí. Si tienes un viaje o imprevisto, podemos hacer esa sesión online en vivo para que no pierdas la continuidad de tu estudio."
   - question: "¿Debo agendar el diagnóstico online antes de la primera clase presencial?"
     answer: "Sí. La Sesión de Diagnóstico 1 a 1 online (costo $0) nos permite evaluar tu nivel, coordinar horarios disponibles y confirmar cupo presencial."
   - question: "¿Qué medios de pago aceptan en Chile?"
-    answer: "Aceptamos transferencia bancaria electrónica en pesos chilenos."
+    answer: "Aceptamos Transferencia bancaria, Mercado Pago y tarjetas de crédito o débito en pesos chilenos."
 ---
 
 Estudiar jazz de manera presencial aporta una escucha irreemplazable: sentir el pulso en el aire, intercambiar cuatro compases en vivo y afinar detalles de sonido que marcan la diferencia al tocar con otros músicos.

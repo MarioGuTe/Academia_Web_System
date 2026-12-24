@@ -25,12 +25,12 @@ faqs:
   - question: "¿Necesito leer partitura a primera vista para entrar a la escuela?"
     answer: "No. Seguimos la tradición oral del jazz: entrenamos el oído, el ritmo y la conexión directa con tu instrumento. La lectura se incorpora gradualmente como apoyo, nunca como barrera de entrada."
   - question: "¿Cómo funcionan los pagos desde Chile y desde el extranjero?"
-    answer: "En Chile aceptamos transferencia bancaria en pesos chilenos. Para estudiantes de Latinoamérica, España y Estados Unidos recibimos pagos mediante PayPal y Western Union en dólares."
+    answer: "En Chile aceptamos transferencia bancaria, Mercado Pago y tarjetas de crédito o débito en pesos chilenos. Para estudiantes de Latinoamérica, España y Estados Unidos recibimos pagos mediante PayPal y Western Union en dólares."
 ---
 
 ## Sesión de Diagnóstico de Jazz 1 a 1
 
-Antes de inscribirte en cualquier curso o plan de clases, nos reunimos 30 minutos por videollamada con tu instrumento en mano para escuchar tu fraseo, tu oído y tus metas musicales. Nuestra [Sesión de Diagnóstico de Jazz 1 a 1](/sesion-diagnostico-jazz/) tiene costo $0 y te entrega un mapa claro de qué estudiar primero, sin compromiso y sin fórmulas genéricas.
+Antes de inscribirte en cualquier curso o plan de clases, nos reunimos 1 hora por videollamada con tu instrumento en mano para escuchar tu fraseo, tu oído y tus metas musicales. Nuestra [Sesión de Diagnóstico de Jazz 1 a 1](/sesion-diagnostico-jazz/) tiene costo $0 y te entrega un mapa claro de qué estudiar primero, sin compromiso y sin fórmulas genéricas.
 
 ## Clases Particulares de Jazz Online
 

@@ -4,7 +4,7 @@ metaTitle: "Clases de Piano Jazz Online | Academia de Jazz"
 metaDescription: "Clases de piano jazz online en vivo en español. Aprende voicings en movimiento, escala 6ta disminuida e improvisación con el Método de Barry Harris."
 h1: "Clases de Piano Jazz"
 gbpCategory: "Instructor de piano"
-intro: "Nuestras clases de piano jazz enseñan a tocar con independencia de manos, swing natural y una comprensión directa de la armonía sobre el teclado mediante el Método de Barry Harris. Dictamos sesiones online en vivo en español para pianistas de Chile, Latinoamérica, España y Estados Unidos, aplicando cada concepto sobre estándares clásicos desde el primer día."
+intro: "Nuestras clases de piano jazz enseñan a tocar con independencia de manos, swing natural y una comprensión directa de la armonía sobre el teclado mediante el Método de Barry Harris. Dictamos sesiones online en vivo en español y clases presenciales con cita previa en Santiago Centro (sector Barrio Lastarria), aplicando cada concepto sobre estándares clásicos desde el primer día."
 serviceSlugs:
   - "clases-piano-jazz-online"
   - "armonia-voicings-piano-barry-harris"

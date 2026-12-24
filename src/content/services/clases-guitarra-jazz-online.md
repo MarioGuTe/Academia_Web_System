@@ -8,9 +8,9 @@ modality:
   - "Online en vivo"
   - "1 a 1"
 level: "Todos los niveles"
-priceClp: "$120.000 CLP / mes"
-priceUsd: "$130 USD / mes"
-duration: "60 min · semanal"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes (60 minutos cada una)"
 summary: "Clases de guitarra jazz online en vivo diseñadas para que toques swing, improvises con sentido melódico y comprendas la armonía en el mástil con el Método de Barry Harris, desde Chile o cualquier país hispanohablante."
 whatYouLearn:
   - "Construir frases bebop que caen en las notas del acorde sin sonar a ejercicios de escala."

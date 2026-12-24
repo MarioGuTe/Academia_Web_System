@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business.json';
+
+const canonicalPath = '/diagnostico/';
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? business.brand.domain;
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteBase}/` },
+  { name: 'Sesión de Diagnóstico', url: pageUrl },
+];
+
+const faqs = [
+  {
+    question: '¿Tiene algún costo o compromiso continuar después?',
+    answer:
+      'No. La Sesión de Diagnóstico 1 a 1 dura 1 hora, tiene costo $0 y no implica ninguna obligación de matrícula. El objetivo es escuchar cómo tocas y darte claridad sobre tu próximo paso.',
+  },
+  {
+    question: '¿Sirve si estoy empezando desde cero en el jazz?',
+    answer:
+      'Sí. Evaluamos tu relación actual con tu instrumento, tu oído y tus objetivos musicales para recomendarte una ruta ordenada desde el lenguaje del swing y el Método de Barry Harris.',
+  },
+  {
+    question: '¿Qué necesito para conectarme a la sesión online?',
+    answer:
+      'Solo un computador o teléfono con cámara, micrófono, conexión estable a internet, Zoom o Google Meet y tu instrumento listo a mano. No necesitas interfaz de audio profesional.',
+  },
+  {
+    question: '¿Cuáles son los medios de pago si decido inscribirme?',
+    answer:
+      'En Chile aceptamos transferencia bancaria. Para estudiantes internacionales en Latinoamérica, España y Estados Unidos trabajamos con PayPal y Western Union.',
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: '1 hora en vivo · Costo $0',
+    description:
+      'Nos reunimos 1 a 1 por Zoom o Google Meet en el horario que elijas en el calendario. Sin cobros ni formularios largos.',
+  },
+  {
+    number: '02',
+    title: 'Evaluación práctica con tu instrumento',
+    description:
+      'Escuchamos juntos cómo abordas el pulso, la armonía y la improvisación en una situación real. “La teoría no se lee, se toca”.',
+  },
+  {
+    number: '03',
+    title: 'Recomendación clara de tu ruta',
+    description:
+      'Te proponemos el camino más directo según tu momento musical: clases personalizadas, workshops temáticos o preparación de repertorio.',
+  },
+];
+---
+
+<BaseLayout
+  title="Agenda tu Sesión de Diagnóstico 1 a 1 (Costo $0) — Academia de Jazz"
+  description="Agenda tu Sesión de Diagnóstico 1 a 1 de 1 hora por Zoom o Google Meet, costo $0. Evaluación práctica con tu instrumento y recomendación de ruta con el Método de Barry Harris."
+  canonicalPath={canonicalPath}
+  schemaType="page"
+  faqs={faqs}
+  breadcrumbs={breadcrumbs}
+  minimalHeader={true}
+>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12">
+    <div class="max-w-3xl space-y-4">
+      <p class="inline-block bg-accent text-card font-editorial-label text-xs uppercase px-3 py-1">
+        Sesión 1 a 1 · 1 hora · Costo $0
+      </p>
+      <h1 class="font-editorial-display text-4xl sm:text-6xl text-ink leading-[0.96]">
+        Agenda tu Sesión de Diagnóstico 1 a 1
+      </h1>
+      <p class="text-lg sm:text-xl text-ink/85 leading-relaxed">
+        Conversamos 1 hora por Zoom o Google Meet, escuchamos tu instrumento en vivo y definimos una ruta clara para estudiar jazz con el Método de Barry Harris.
+      </p>
+    </div>
+
+    <!-- 3 puntos concretos -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      {
+        steps.map((step) => (
+          <article class="editorial-card p-6 space-y-2.5">
+            <span class="font-editorial-display text-3xl text-accent leading-none block">
+              {step.number}
+            </span>
+            <h2 class="font-editorial-display text-2xl text-ink leading-tight">
+              {step.title}
+            </h2>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              {step.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Widget inline oficial de Calendly + botón de respaldo -->
+  <section
+    id="calendario"
+    aria-label="Calendario de reserva"
+    class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-12"
+  >
+    <div class="bg-card border-2 border-ink p-4 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ink/15 pb-4">
+        <div>
+          <p class="font-editorial-label text-xs uppercase text-accent">
+            Reserva directa
+          </p>
+          <h2 class="font-editorial-display text-2xl sm:text-3xl text-ink leading-tight">
+            Elige día y hora disponible
+          </h2>
+        </div>
+
+        <a
+          href={business.conversion.calendlyDiagnosticUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="self-start sm:self-center border border-ink bg-paper text-ink font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-ink hover:text-paper transition-colors whitespace-nowrap"
+        >
+          Abrir calendario en nueva pestaña →
+        </a>
+      </div>
+
+      <div
+        class="calendly-inline-widget w-full min-w-[280px] h-[700px] bg-paper"
+        data-url={`${business.conversion.calendlyDiagnosticUrl}?hide_event_type_details=1&hide_gdpr_banner=1&background_color=f4f1ea&text_color=1a1917&primary_color=fd591f`}
+      ></div>
+
+      <div class="border-t border-ink/15 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-ink/80">
+        <p>
+          ¿Tu navegador bloquea scripts externos? Abre la agenda directamente o escríbenos por WhatsApp.
+        </p>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={business.conversion.calendlyDiagnosticUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-accent text-card font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-ink transition-colors"
+          >
+            Ir a Calendly
+          </a>
+          <a
+            href={business.nap.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="border border-ink text-ink font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-ink hover:text-paper transition-colors"
+          >
+            WhatsApp directo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 FAQs breves -->
+  <section
+    aria-label="Preguntas frecuentes sobre la sesión de diagnóstico"
+    class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 border-t-2 border-ink/15"
+  >
+    <div class="max-w-4xl">
+      <p class="font-editorial-label text-xs uppercase text-accent mb-2">
+        Antes de agendar
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-4xl text-ink mb-6">
+        Preguntas frecuentes
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {
+          faqs.map((faq) => (
+            <article class="editorial-card p-6 space-y-2">
+              <h3 class="font-semibold text-base text-ink leading-snug">
+                {faq.question}
+              </h3>
+              <p class="text-sm text-ink/85 leading-relaxed">
+                {faq.answer}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 bg-ink text-paper p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-editorial-label text-xs uppercase text-accent">
+            ¿Prefieres coordinar por mensaje?
+          </p>
+          <p class="text-sm text-paper/85">
+            Escríbenos directamente a {business.nap.phoneDisplay} y te ayudamos a encontrar horario.
+          </p>
+        </div>
+        <a
+          href={business.nap.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="self-start sm:self-center bg-accent text-card font-editorial-label text-xs uppercase px-5 py-3 hover:bg-paper hover:text-ink transition-colors whitespace-nowrap"
+        >
+          Hablar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    type="text/javascript"
+    src="https://assets.calendly.com/assets/external/widget.js"
+    async
+  ></script>
+</BaseLayout>

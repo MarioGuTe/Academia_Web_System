@@ -8,9 +8,9 @@ modality:
   - "Online en vivo (1 a 1)"
   - "Presencial con cita previa (Santiago y Viña del Mar)"
 level: "Intermedio y Avanzado"
-priceClp: "Desde $110.000 CLP / mes (ref.)"
-priceUsd: "Desde $120 USD / mes (ref.)"
-duration: "Sesiones semanales de 60 minutos"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes (60 minutos cada una)"
 summary: "Las clases de jazz nivel intermedio y avanzado están dirigidas a músicos con experiencia que desean dominar el lenguaje bebop, las sustituciones desde la familia disminuida y la fluidez en tiempos rápidos sobre repertorio exigente."
 whatYouLearn:
   - "Transcripción guiada de tradición oral (Charlie Parker, Bud Powell, Dexter Gordon, Sonny Rollins) llevada a todas las tonalidades."

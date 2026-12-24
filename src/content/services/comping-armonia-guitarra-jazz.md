@@ -8,9 +8,9 @@ modality:
   - "Online en vivo"
   - "Presencial con cita"
 level: "Básico a intermedio"
-priceClp: "$120.000 CLP / mes"
-priceUsd: "$130 USD / mes"
-duration: "60 min · semanal"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes (60 minutos cada una)"
 summary: "Comping y armonía en guitarra jazz para acompañar estándares con oído, ritmo claro y movimiento de voces fluido, usando la escala 6ta disminuida de Barry Harris en lugar de memorizar acordes aislados."
 whatYouLearn:
   - "Tocar la escala 6ta disminuida mayor y menor en distintos grupos de cuatro cuerdas."

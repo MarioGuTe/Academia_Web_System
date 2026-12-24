@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MusicalText from '../components/MusicalText';
+import Dim7Demo from '../components/Dim7Demo';
+import ScoreCard from '../components/ScoreCard';
+import CtaDiagnostico from '../components/CtaDiagnostico.astro';
+import business from '../data/business.json';
+
+const canonicalPath = '/metodo-barry-harris/';
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? business.brand.domain;
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteBase}/` },
+  { name: 'Método de Barry Harris', url: pageUrl },
+];
+
+const faqs = [
+  {
+    question: '¿Necesito saber leer partituras para estudiar el Método de Barry Harris?',
+    answer:
+      'No es un requisito para empezar. El método nace de la tradición oral del bebop: primero escuchas y cantas las líneas en tu instrumento; la escritura solo sirve para recordar lo que tu oído ya reconoció.',
+  },
+  {
+    question: '¿Por qué el 7mo grado no es nota del acorde en las escalas mayor y menor?',
+    answer:
+      'En las reglas de semitonos de Barry Harris, la escala mayor se ordena alrededor del acorde 6 (1, 3, 5 y 6) y la escala menor alrededor del acorde m6 (1, ♭3, 5 y 6). Al no tratar el 7mo grado como nota del acorde, las líneas caen con equilibrio en tiempo fuerte. Solo en la escala dominante la ♭7 forma parte del acorde.',
+  },
+  {
+    question: '¿El método funciona para cualquier instrumento?',
+    answer:
+      'Sí. En la academia lo aplican guitarristas, pianistas, bajistas, contrabajistas, saxofonistas, trompetistas, acordeonistas y bateristas que buscan escuchar el pulso y el lenguaje del swing con claridad.',
+  },
+];
+
+const fourScales = [
+  {
+    name: 'Mayor 6ta disminuida',
+    formula: 'C6 + B°7',
+    notes: 'C · D · E · F · G · A♭ · A · B',
+    description:
+      'Alterna el acorde de sexta mayor (C6) con el disminuido de paso (B°7). Cada nota de la melodía recibe un acorde propio y las voces se mueven paso a paso.',
+  },
+  {
+    name: 'Menor 6ta disminuida',
+    formula: 'Cm6 + B°7',
+    notes: 'C · D · E♭ · F · G · A♭ · A · B',
+    description:
+      'Une el acorde menor sexta (Cm6) con B°7. Es la sonoridad viva para acompañar y frasear sobre estándares y cadencias menores.',
+  },
+  {
+    name: 'Dominante 6ta disminuida',
+    formula: 'G6 + F♯°7 (o familia G7)',
+    notes: 'G · A · B · C · D · E♭ · E · F',
+    description:
+      'Integra la tensión del acorde dominante con el movimiento cromático del disminuido para enlazar resoluciones hacia mayor o menor.',
+  },
+  {
+    name: 'Dominante con ♭5 disminuida',
+    formula: 'G7♭5 + F♯°7',
+    notes: 'G · A · B · C♯ · D · E♭ · F',
+    description:
+      'Abre el color de la quinta bemol y del tritono simétrico, muy presente en las frases de Thelonious Monk, Bud Powell y Charlie Parker.',
+  },
+];
+
+const semitoneRules = [
+  {
+    scale: 'Escala Mayor',
+    chordTones: '1 · 3 · 5 · 6 (C6)',
+    rule: 'Descendiendo desde la tónica (8), agrega un medio tono entre 6 y 5. El 7mo grado no es nota del acorde.',
+    example: 'C · B · A · A♭ · G · F · E · D · C',
+  },
+  {
+    scale: 'Escala Menor',
+    chordTones: '1 · ♭3 · 5 · 6 (Cm6)',
+    rule: 'Descendiendo desde la tónica, mantiene el mismo equilibrio con 6 y 5. El 7mo grado nunca se trata como nota del acorde.',
+    example: 'C · B · A · A♭ · G · F · E♭ · D · C',
+  },
+  {
+    scale: 'Escala Dominante',
+    chordTones: '1 · 3 · 5 · ♭7 (G7)',
+    rule: 'Solo en la escala dominante la ♭7 forma parte de las notas del acorde. Descendiendo desde la raíz, un medio tono entre 8 y ♭7 alinea la frase.',
+    example: 'G · G♭ · F · E · D · C · B · A · G',
+  },
+];
+
+const workshops = [
+  {
+    title: 'Workshop Mecanismos Melódicos Nivel 1',
+    href: '/workshop-mecanismos-melodicos-nivel-1/',
+    summary:
+      'Escalas mayor y dominante con reglas de semitonos aplicadas a estándares reales desde el primer día.',
+  },
+  {
+    title: 'Workshop Mecanismos Melódicos Nivel 2',
+    href: '/workshop-mecanismos-melodicos-nivel-2/',
+    summary:
+      'Conexión fluida sobre ii–V–I escuchando la familia dominante y sus resoluciones en el pulso.',
+  },
+  {
+    title: 'Workshop Armonía Aplicada al Jazz',
+    href: '/workshop-armonia-aplicada-jazz/',
+    summary:
+      'Las cuatro escalas de acordes de 8 notas, movimiento por terceras, sextas y conducción de voces.',
+  },
+  {
+    title: 'Workshop Armonía Menor Barry Harris',
+    href: '/workshop-armonia-menor-barry-harris/',
+    summary:
+      'Cadencias iiø7–V7–i6 y sonoridad Cm6 + B°7 para improvisar y acompañar sin perder el canto.',
+  },
+];
+---
+
+<BaseLayout
+  title="Método de Barry Harris en Español — Escalas de 8 Notas y Reglas de Semitonos"
+  description="Aprende el Método de Barry Harris en español: transformación del acorde disminuido B°7, las 4 escalas de acordes de 8 notas y las reglas de semitonos aplicadas al instrumento."
+  canonicalPath={canonicalPath}
+  schemaType="page"
+  faqs={faqs}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero en tripletas semánticas -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 border-b-2 border-ink/15">
+    <div class="max-w-4xl space-y-5">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Tradición oral · Bebop · “La teoría no se lee, se toca”
+      </p>
+      <h1 class="font-editorial-display text-4xl sm:text-6xl lg:text-7xl text-ink leading-[0.95]">
+        El Método de Barry Harris en tu instrumento
+      </h1>
+      <div class="space-y-3 text-lg sm:text-xl text-ink/85 leading-relaxed max-w-3xl">
+        <p>
+          El Método de Barry Harris es una forma viva de escuchar y tocar el lenguaje del jazz.
+          La Academia de Jazz e Improvisación enseña este enfoque en vivo en español, tanto online como presencial con cita previa en Santiago y Viña del Mar.
+          Cada concepto se canta primero en el oído y se lleva de inmediato al instrumento.
+        </p>
+      </div>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <a
+          href="#demo-interactiva"
+          class="bg-ink text-paper font-editorial-label text-xs uppercase px-5 py-3 hover:bg-accent transition-colors"
+        >
+          Probar acorde B°7
+        </a>
+        <a
+          href={business.conversion.diagnosticRoute}
+          class="bg-accent text-card font-editorial-label text-xs uppercase px-5 py-3 hover:bg-ink transition-colors"
+        >
+          Diagnóstico 1 a 1 ($0)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo interactiva protagonista -->
+  <section id="demo-interactiva" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-6 max-w-3xl space-y-2">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Escucha la familia de los dominantes
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Un acorde disminuido, cuatro caminos dominantes
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Toca cada botón para bajar una sola nota medio tono desde <MusicalText text="B°7" />.
+        La tecla y la nota en color naranja te muestran el paso exacto que abre la puerta hacia{' '}
+        <MusicalText text="G7" />, <MusicalText text="B♭7" />, <MusicalText text="D♭7" /> y{' '}
+        <MusicalText text="E7" />.
+      </p>
+    </div>
+
+    <Dim7Demo client:visible />
+  </section>
+
+  <!-- Las 4 escalas de acordes de 8 notas -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 border-t-2 border-ink/15">
+    <div class="max-w-3xl space-y-3 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Armonía en movimiento
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Las cuatro escalas de acordes de 8 notas
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Barry Harris escuchó que al unir un acorde de sexta con su disminuido vecino se forma una escala de ocho notas donde el acorde y el movimiento melódico viven juntos. Así cada nota de la melodía canta con su propia armonía.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      {
+        fourScales.map((scale) => (
+          <article class="editorial-card p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/15 pb-3">
+              <h3 class="font-editorial-display text-2xl sm:text-3xl text-ink leading-tight">
+                {scale.name}
+              </h3>
+              <span class="bg-ink text-paper px-2.5 py-1 text-xs font-mono">
+                <MusicalText text={scale.formula} parseInline={true} />
+              </span>
+            </div>
+            <p class="font-mono text-sm text-accent font-semibold">
+              <MusicalText text={scale.notes} parseInline={true} />
+            </p>
+            <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+              {scale.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <ScoreCard
+      client:visible
+      subtitle="Ejemplo auditivo · Escala de acordes"
+      title="Mayor y menor 6ta disminuida en C"
+      chords={['C6', 'B°7', 'Cm6', 'B°7']}
+      note="Escucha cómo C6 y Cm6 conversan con el mismo acorde B°7, manteniendo las voces cercanas y el pulso vivo."
+    />
+  </section>
+
+  <!-- Reglas de semitonos -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 border-t-2 border-ink/15">
+    <div class="max-w-3xl space-y-3 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Rigor melódico
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Reglas de semitonos en mayor, menor y dominante
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        El oído del bebop necesita que las notas del acorde descansen en los tiempos fuertes del compás. Por eso, en las escalas <strong>mayor y menor el 7mo grado nunca es nota del acorde</strong>: las notas de descanso son 1, 3, 5 y 6. Solo en la <strong>escala dominante</strong> la <MusicalText text="♭7" /> es nota del acorde.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {
+        semitoneRules.map((item) => (
+          <article class="bg-card border-2 border-ink p-6 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <p class="font-editorial-label text-xs uppercase text-accent">
+                {item.scale}
+              </p>
+              <p class="font-mono text-sm font-bold text-ink bg-paper border border-ink/20 px-3 py-1.5 w-fit">
+                <MusicalText text={item.chordTones} parseInline={true} />
+              </p>
+              <p class="text-sm text-ink/85 leading-relaxed">
+                <MusicalText text={item.rule} parseInline={true} />
+              </p>
+            </div>
+            <p class="pt-3 border-t border-ink/15 font-mono text-xs text-ink/80">
+              <MusicalText text={item.example} parseInline={true} />
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Enlaces editoriales internos a workshops -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 border-t-2 border-ink/15">
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Lleva este lenguaje a tu práctica
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Workshops para tocar el Método de Barry Harris
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Cada workshop está pensado para que cantes, improvises y acompañes desde la primera sesión. Puedes recorrer la ruta completa o elegir el enfoque que hoy necesitas fortalecer, y si quieres orientación directa, agenda tu{' '}
+        <a
+          href={business.conversion.diagnosticRoute}
+          class="text-accent font-semibold underline underline-offset-4 hover:text-ink"
+        >
+          Sesión de Diagnóstico 1 a 1 sin costo
+        </a>.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {
+        workshops.map((ws) => (
+          <article class="editorial-card p-6 flex flex-col justify-between gap-4 hover:border-ink transition-colors">
+            <div class="space-y-2">
+              <h3 class="font-editorial-display text-2xl sm:text-3xl text-ink leading-tight">
+                <a href={ws.href} class="hover:text-accent transition-colors">
+                  {ws.title}
+                </a>
+              </h3>
+              <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                <MusicalText text={ws.summary} parseInline={true} />
+              </p>
+            </div>
+            <a
+              href={ws.href}
+              class="font-editorial-label text-xs uppercase text-accent hover:text-ink underline underline-offset-4 w-fit"
+            >
+              Ver programa del workshop →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- CTA Diagnóstico -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-4">
+    <CtaDiagnostico
+      title="¿Quieres llevar el Método de Barry Harris a tu instrumento?"
+      description="En 1 hora escuchamos cómo tocas y te mostramos una ruta concreta de estudio online en vivo o presencial en Santiago y Viña del Mar."
+    />
+  </div>
+</BaseLayout>

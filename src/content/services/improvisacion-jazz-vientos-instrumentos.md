@@ -8,9 +8,9 @@ modality:
   - "Online en vivo en español"
   - "Presencial con cita previa (Santiago y Viña del Mar)"
 level: "Principiante, Intermedio y Avanzado"
-priceClp: "Desde $100.000 CLP / mes (ref.)"
-priceUsd: "Desde $110 USD / mes (ref.)"
-duration: "Sesiones semanales de 60 minutos"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes (60 minutos cada una)"
 summary: "Las clases de improvisación para vientos y otros instrumentos enseñan el lenguaje melódico del bebop y el swing a saxofonistas, trompetistas, acordeonistas, violinistas, flautistas y cantantes mediante el Método de Barry Harris."
 whatYouLearn:
   - "Construcción de líneas que delinean los cambios armónicos con claridad sin depender de un instrumento armónico."

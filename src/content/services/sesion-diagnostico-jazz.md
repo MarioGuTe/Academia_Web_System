@@ -9,8 +9,8 @@ modality:
 level: "Todos los niveles"
 priceClp: "$0 CLP (Gratuita)"
 priceUsd: "$0 USD (Gratuita)"
-duration: "30 minutos (1 a 1 con tu instrumento)"
-summary: "La Sesión de Diagnóstico de Jazz 1 a 1 es una videollamada gratuita de 30 minutos donde escuchamos cómo tocas hoy, identificamos qué frena tu improvisación y definimos tu ruta exacta de estudio con el Método de Barry Harris."
+duration: "1 hora (60 minutos, 1 a 1 con tu instrumento)"
+summary: "La Sesión de Diagnóstico de Jazz 1 a 1 es una videollamada gratuita de 1 hora donde escuchamos cómo tocas hoy, identificamos qué frena tu improvisación y definimos tu ruta exacta de estudio con el Método de Barry Harris."
 whatYouLearn:
   - "Diagnóstico real de tu oído, pulso de swing, vocabulario y conocimiento del instrumento."
   - "Identificación de los hábitos que hoy te impiden conectar frases sobre los cambios armónicos."
@@ -40,4 +40,4 @@ faqs:
 
 En **Academia de Jazz e Improvisación** no inscribimos a nadie a ciegas en un curso genérico. Creemos que escuchar cómo suenas hoy con tu instrumento es la única forma honesta de ahorrarte meses de práctica desordenada.
 
-Durante estos 30 minutos conversamos sobre tus objetivos musicales, te escuchamos tocar brevemente y trazamos un camino realista que se adapte a tus horarios en Chile, Latinoamérica, España o Estados Unidos.
+Durante estos 1 hora conversamos sobre tus objetivos musicales, te escuchamos tocar brevemente y trazamos un camino realista que se adapte a tus horarios en Chile, Latinoamérica, España o Estados Unidos.

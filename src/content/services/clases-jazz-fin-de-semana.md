@@ -8,9 +8,9 @@ modality:
   - "Online en vivo (Sábados)"
   - "Presencial con cita previa (Sábados)"
 level: "Principiante, Intermedio y Avanzado"
-priceClp: "Desde $100.000 CLP / mes (ref.)"
-priceUsd: "Desde $110 USD / mes (ref.)"
-duration: "Sesiones de 60 minutos (Sábados 10:00 a 16:00)"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes de 60 minutos (Sábados 10:00 a 16:00)"
 summary: "Las clases de jazz de fin de semana te ofrecen cupos los días sábado para estudiar improvisación y armonía con el Método de Barry Harris sin interferir con tu trabajo o estudios de lunes a viernes."
 whatYouLearn:
   - "Un método claro y concentrado para avanzar incluso si dispones de poco tiempo entre semana."

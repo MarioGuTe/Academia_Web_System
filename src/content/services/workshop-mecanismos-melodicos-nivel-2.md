@@ -8,8 +8,8 @@ modality:
   - "Workshop grupal online en vivo"
   - "Apto para todos los instrumentos"
 level: "Intermedio a Avanzado"
-priceClp: "Consultar cohorte (CLP)"
-priceUsd: "Consultar cohorte (USD)"
+priceClp: "Consultar calendario y valores (CLP)"
+priceUsd: "Consultar calendario y valores (USD)"
 duration: "Ciclo grupal semanal en vivo + guías PDF"
 summary: "El Workshop Mecanismos Melódicos Nivel 2 lleva tu improvisación al siguiente escalón, integrando cromatismos avanzados, conexiones continuas entre acordes y fraseo bebop fluido sobre progresiones ii–V–I y estándares exigentes."
 whatYouLearn:

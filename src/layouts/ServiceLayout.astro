@@ -2,8 +2,9 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import MusicalText from '../components/MusicalText';
+import ScoreCard from '../components/ScoreCard';
 import CtaDiagnostico from '../components/CtaDiagnostico.astro';
-import business from '../content/data/business.json';
+import business from '../data/business.json';
 
 export interface Props {
   entry: CollectionEntry<'services'>;
@@ -281,17 +282,15 @@ const internationalPayments = business.conversion.paymentMethods.international.j
             </div>
           )}
 
-          <!-- Contenedor reservado para ScoreCard interactivo (Corte 4) -->
-          <div
-            data-scorecard-slot
-            class="mt-4 border border-dashed border-ink/35 bg-paper/70 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-          >
-            <span class="font-editorial-label text-xs uppercase text-ink/70">
-              Partitura interactiva ScoreCard
-            </span>
-            <span class="font-mono text-xs text-ink/60">
-              Audio y pentagrama VexFlow disponibles próximamente en el estudio interactivo.
-            </span>
+          <!-- Partitura interactiva ScoreCard (VexFlow + Web Audio API) -->
+          <div data-scorecard-slot class="mt-4">
+            <ScoreCard
+              client:visible
+              subtitle="Partitura interactiva · Barry Harris"
+              title={data.musicalFocus.title}
+              chords={data.musicalFocus.chords}
+              note={data.musicalFocus.note}
+            />
           </div>
         </article>
       </section>

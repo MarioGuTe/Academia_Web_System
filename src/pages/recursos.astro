@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MusicalText from '../components/MusicalText';
+import CtaDiagnostico from '../components/CtaDiagnostico.astro';
+import business from '../data/business.json';
+
+const canonicalPath = '/recursos/';
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? business.brand.domain;
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteBase}/` },
+  { name: 'Recursos de estudio', url: pageUrl },
+];
+
+const faqs = [
+  {
+    question: '¿Cuánto tiempo conviene estudiar al día si tengo poco horario?',
+    answer:
+      'Quince a veinte minutos diarios con atención real rinden mucho más que dos horas esporádicas sin foco. Dividir ese tiempo entre escucha, canto e instrumento mantiene vivo tu oído.',
+  },
+  {
+    question: '¿Por qué escuchar discos antiguos es parte del estudio?',
+    answer:
+      'El jazz es un lenguaje oral: la articulación, el fraseo y la intención del swing se aprenden imitando la voz real de los maestros, no solo leyendo notas en el papel.',
+  },
+];
+
+const dailyGuide = [
+  {
+    minutes: '0–5 min',
+    title: 'Escuchar y cantar el pulso',
+    description:
+      'Pon un solo fragmento de 8 compases de un disco de bebop. Marca el pulso en 2 y 4 con el cuerpo y canta la frase hasta recordarla de memoria.',
+  },
+  {
+    minutes: '5–12 min',
+    title: 'Una idea en tu instrumento',
+    description:
+      'Saca esa misma frase de oído o trabaja una escala con reglas de semitonos en una tonalidad. Busca un sonido claro y sin apuro.',
+  },
+  {
+    minutes: '12–20 min',
+    title: 'Improvisar y responder',
+    description:
+      'Usa un blues o un estándar que ya conozcas. Alterna cuatro compases cantados y cuatro tocados para que tus manos sigan a tu oído.',
+  },
+];
+
+const essentialMasters = [
+  {
+    artist: 'Charlie Parker',
+    album: 'Now’s The Time / Bird & Diz',
+    focus: 'Articulación, acentos fuera del tiempo fuerte y claridad melódica sobre el blues y los estándares.',
+  },
+  {
+    artist: 'Bud Powell',
+    album: 'The Amazing Bud Powell (Vol. 1)',
+    focus: 'Pulso incisivo, frases de piano bebop y conducción de líneas en semicorcheas con dirección clara.',
+  },
+  {
+    artist: 'Barry Harris',
+    album: 'At the Jazz Workshop / Preminado',
+    focus: 'Belleza en la armonía de sexta disminuida, swing elegante y frases que siempre aterrizan cantando.',
+  },
+  {
+    artist: 'Dexter Gordon',
+    album: 'Go!',
+    focus: 'Fraseo amplio, espacio para respirar y forma de contar una historia sobre cada cambio armónico.',
+  },
+  {
+    artist: 'Sonny Rollins',
+    album: 'Saxophone Colossus',
+    focus: 'Desarrollo temático: cómo tomar un motivo sencillo y transformarlo durante todo un solo.',
+  },
+];
+---
+
+<BaseLayout
+  title="Recursos Gratuitos de Jazz — Guía Diaria y Discos Esenciales"
+  description="Recursos gratuitos de la Academia de Jazz e Improvisación: rutina diaria de 15 a 20 minutos, discos esenciales de Charlie Parker, Bud Powell, Barry Harris, Dexter Gordon y Sonny Rollins."
+  canonicalPath={canonicalPath}
+  schemaType="page"
+  faqs={faqs}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 border-b-2 border-ink/15">
+    <div class="max-w-3xl space-y-5">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Estudio diario · Entrenamiento del oído
+      </p>
+      <h1 class="font-editorial-display text-4xl sm:text-6xl lg:text-7xl text-ink leading-[0.96]">
+        Recursos gratuitos para entrenar tu oído
+      </h1>
+      <p class="text-lg sm:text-xl text-ink/85 leading-relaxed">
+        El estudio del jazz comienza escuchando y cantando todos los días. Aquí tienes una guía breve de 15 a 20 minutos, una selección curada de maestros del bebop y acceso directo a nuestras clases abiertas en YouTube e Instagram.
+      </p>
+    </div>
+  </section>
+
+  <!-- Guía breve de práctica diaria (15-20 min) -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Constancia real
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Guía breve de práctica diaria (15–20 min)
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Cuando no tienes mucho tiempo, la clave es tocar con presencia y dejar que el oído guíe cada nota.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        dailyGuide.map((block) => (
+          <article class="editorial-card p-6 space-y-3">
+            <p class="inline-block bg-ink text-paper font-editorial-label text-xs uppercase px-3 py-1">
+              {block.minutes}
+            </p>
+            <h3 class="font-editorial-display text-2xl sm:text-3xl text-ink leading-tight">
+              {block.title}
+            </h3>
+            <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+              {block.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Lista curada de discos/maestros esenciales -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 border-t-2 border-ink/15">
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Biblioteca de escucha
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Discos y maestros esenciales
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Cinco referencias directas para educar tu pulso, tu articulación y tu sentido melódico. Escucha un tema completo varias veces antes de llevarlo a tu instrumento.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      {
+        essentialMasters.map((item, idx) => (
+          <article class="bg-card border-2 border-ink/20 hover:border-ink transition-colors p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-4 flex items-center gap-4">
+              <span class="font-editorial-display text-3xl text-accent shrink-0 leading-none">
+                0{idx + 1}
+              </span>
+              <div>
+                <h3 class="font-editorial-display text-2xl text-ink leading-tight">
+                  {item.artist}
+                </h3>
+                <p class="font-mono text-xs text-ink/70 mt-0.5">{item.album}</p>
+              </div>
+            </div>
+            <p class="md:col-span-8 text-sm sm:text-base text-ink/85 leading-relaxed">
+              {item.focus}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Enlaces a YouTube e Instagram + Laboratorio interactivo -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 border-t-2 border-ink/15">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="bg-ink text-paper p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <p class="font-editorial-label text-xs uppercase text-accent">
+            Clases abiertas
+          </p>
+          <h2 class="font-editorial-display text-3xl text-paper leading-tight">
+            YouTube
+          </h2>
+          <p class="text-sm text-paper/85 leading-relaxed">
+            Análisis prácticos, ejemplos tocados en vivo y guías del Método de Barry Harris para estudiar con tu instrumento.
+          </p>
+        </div>
+        <a
+          href={business.social.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="self-start bg-accent text-card font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-paper hover:text-ink transition-colors"
+        >
+          Ir a YouTube →
+        </a>
+      </article>
+
+      <article class="bg-ink text-paper p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <p class="font-editorial-label text-xs uppercase text-accent">
+            Frases y consejos breves
+          </p>
+          <h2 class="font-editorial-display text-3xl text-paper leading-tight">
+            Instagram
+          </h2>
+          <p class="text-sm text-paper/85 leading-relaxed">
+            Líneas diarias, ejercicios cortos de oído y novedades sobre próximas cohortes y workshops en vivo.
+          </p>
+        </div>
+        <a
+          href={business.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="self-start bg-accent text-card font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-paper hover:text-ink transition-colors"
+        >
+          Seguir en Instagram →
+        </a>
+      </article>
+
+      <article class="editorial-card border-2 border-ink p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <p class="font-editorial-label text-xs uppercase text-accent">
+            Laboratorio interactivo
+          </p>
+          <h2 class="font-editorial-display text-3xl text-ink leading-tight">
+            Método Barry Harris
+          </h2>
+          <p class="text-sm text-ink/85 leading-relaxed">
+            Experimenta en vivo con el acorde <MusicalText text="B°7" />, sus cuatro dominantes y las reglas de semitonos.
+          </p>
+        </div>
+        <a
+          href="/metodo-barry-harris/"
+          class="self-start bg-ink text-paper font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-accent transition-colors"
+        >
+          Abrir laboratorio →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA Diagnóstico -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-4">
+    <CtaDiagnostico />
+  </div>
+</BaseLayout>

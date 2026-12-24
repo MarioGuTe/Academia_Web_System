@@ -8,9 +8,9 @@ modality:
   - "Online en vivo en español"
   - "Presencial (Santiago y Viña del Mar)"
 level: "Principiante / Desde cero en jazz"
-priceClp: "Desde $90.000 CLP / mes (ref.)"
-priceUsd: "Desde $95 USD / mes (ref.)"
-duration: "Sesiones semanales de 60 minutos"
+priceClp: "Desde $90.000 CLP / mes (4 clases)"
+priceUsd: "Desde $90 USD / mes (4 clases)"
+duration: "4 clases al mes (60 minutos cada una)"
 summary: "Las clases de jazz para principiantes están diseñadas para que empieces a improvisar sobre blues y estándares sencillos desde la primera semana, sin perderte en teoría abstracta ni listas interminables de modos."
 whatYouLearn:
   - "Cómo escuchar y sentir el pulso del swing y la forma de 12 compases del blues."

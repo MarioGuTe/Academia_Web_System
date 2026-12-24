@@ -8,8 +8,8 @@ modality:
   - "Workshop grupal online en vivo"
   - "Ideal para guitarra, piano y arreglistas"
 level: "Principiante con bases a Avanzado"
-priceClp: "Consultar cohorte (CLP)"
-priceUsd: "Consultar cohorte (USD)"
+priceClp: "Consultar calendario y valores (CLP)"
+priceUsd: "Consultar calendario y valores (USD)"
 duration: "Ciclo grupal semanal en vivo + guías PDF"
 summary: "El Workshop Armonía Aplicada al Jazz te enseña a escuchar y tocar las cuatro escalas de acordes de 8 notas del Método de Barry Harris, llenando tus acompañamientos y arreglos de movimiento horizontal y color armónico."
 whatYouLearn:
@@ -37,7 +37,7 @@ faqs:
   - question: "¿Debo haber tomado Mecanismos Melódicos antes?"
     answer: "No es obligatorio. Puedes cursar Armonía Aplicada de forma independiente o en paralelo con los workshops melódicos."
   - question: "¿Cómo me inscribo en la próxima edición?"
-    answer: "Agenda tu Sesión de Diagnóstico gratuita o contáctanos por WhatsApp para conocer las fechas de la siguiente cohorte."
+    answer: "Agenda tu Sesión de Diagnóstico gratuita o contáctanos por WhatsApp para consultar el calendario de las próximas fechas de inicio."
 ---
 
 La mayoría de los estudiantes aprende los acordes del jazz como bloques congelados que apenas se conectan entre sí. El sistema de **escalas de acordes de Barry Harris** cambia por completo esa perspectiva: un solo acorde se convierte en una familia viva de colores y movimientos de voces.
