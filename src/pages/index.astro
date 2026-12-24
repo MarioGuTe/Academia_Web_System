@@ -2,30 +2,716 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Dim7Demo from '../components/Dim7Demo';
 import ReviewsStrip from '../components/ReviewsStrip.astro';
-import business from '../data/business.json';
+import CtaDiagnostico from '../components/CtaDiagnostico.astro';
+import MusicalText from '../components/MusicalText';
+import business, { isPlaceholder } from '../data/business';
+import { homeFaqs } from '../data/faqs';
+
+const barryImages = [
+  {
+    src: '/media/barry-harris/barry-harris-banner.webp',
+    alt: 'Barry Harris junto al piano en un encuentro de jazz y tradición oral bebop',
+    caption: 'Tradición oral del bebop: escuchar, cantar y tocar en el instrumento.',
+  },
+  {
+    src: '/media/barry-harris/barry-playing-piano.webp',
+    alt: 'Barry Harris tocando el piano y demostrando armonía aplicada al jazz',
+    caption: 'El acorde de sexta y el disminuido se entienden directamente en las teclas.',
+  },
+  {
+    src: '/media/barry-harris/barry-new.webp',
+    alt: 'Retrato de Barry Harris, pianista y maestro del lenguaje swing y bebop',
+    caption: 'Legado vivo de Barry Harris aplicado a guitarra, piano, bajo y vientos.',
+  },
+];
+
+const testimonialVideos = [
+  {
+    src: '/media/testimonios/testimonio-alumno-mexico.mp4',
+    poster: '/media/posters/testimonio-alumno-mexico.webp',
+    title: 'Alumno desde México — Clases online en vivo',
+    caption: 'Cómo el estudio a distancia con oído y ritmo transforma el fraseo sobre estándares.',
+  },
+  {
+    src: '/media/testimonios/testimonio-juanma.mp4',
+    poster: '/media/posters/testimonio-juanma.webp',
+    title: 'Juanma — Experiencia con el Método Barry Harris',
+    caption: 'Avances concretos en improvisación, lenguaje bebop y seguridad al tocar en vivo.',
+  },
+  {
+    src: '/media/testimonios/testimonio-rebeca.mp4',
+    poster: '/media/posters/testimonio-rebeca.webp',
+    title: 'Rebeca — Aprendizaje práctico desde la primera clase',
+    caption: 'Testimonio real del avance semana a semana.',
+  },
+];
+
+const liveClassVideos = [
+  {
+    src: '/media/clases-vivo/clase-vivo-armonia-do6.mp4',
+    poster: '/media/posters/clase-vivo-armonia-do6.webp',
+    title: 'Conceptos de armonía aplicada',
+    caption: 'Ventajas de la escala mayor 6 disminuida.',
+  },
+  {
+    src: '/media/clases-vivo/clase-vivo-cromatismos-parker.mp4',
+    poster: '/media/posters/clase-vivo-cromatismos-parker.webp',
+    title: 'Cromatismos y frases estilo Charlie Parker',
+    caption: 'Reglas de semitonos aplicadas en tiempo real para que la línea caiga con swing en tiempo fuerte.',
+  },
+];
+
+const studentsVideos = [
+  {
+    src: '/media/alumnos-accion/alumno-andres-mecanismos-n1.mp4',
+    poster: '/media/posters/alumno-andres-mecanismos-n1.webp',
+    title: 'Andrés — Mecanismos Melódicos Nivel 1',
+    caption: 'Trabajo del enlace melódico de reglas de escala + tétrada descendente.',
+  },
+  {
+    src: '/media/alumnos-accion/alumno-julio-mecanismos-n2.mp4',
+    poster: '/media/posters/alumno-julio-mecanismos-n2.webp',
+    title: 'Julio — Mecanismos Melódicos Nivel 2',
+    caption: 'Desarrollo de líneas melódicas desde la armonía menor.',
+  },
+  {
+    src: '/media/alumnos-accion/alumno-carlos-trompeta-personalizada.mp4',
+    poster: '/media/posters/alumno-carlos-trompeta-personalizada.webp',
+    title: 'Carlos — Trompeta en clase personalizada',
+    caption: 'Aplicación del lenguaje bebop y la articulación de swing en instrumentos de viento.',
+  },
+  {
+    src: '/media/alumnos-accion/alumna-nataly-oido-guitarra.mp4',
+    poster: '/media/posters/alumna-nataly-oido-guitarra.webp',
+    title: 'Nataly — Entrenamiento auditivo en guitarra jazz',
+    caption: 'Trabajo de oído para reconocer colores armónicos y responder al instante en el mástil.',
+  },
+  {
+    src: '/media/alumnos-accion/clip-clase-01.mp4',
+    poster: '/media/posters/clip-clase-01.webp',
+    title: 'Clip de sesión en vivo · Fraseo y pulso',
+    caption: 'Práctica guiada por nuestro profesor de bajo en el Workshop de Walking Bass.',
+  },
+  {
+    src: '/media/alumnos-accion/clip-clase-02.mp4',
+    poster: '/media/posters/clip-clase-02.webp',
+    title: 'Técnicas cromáticas de nivel avanzado',
+    caption: 'Trabajo de alumno avanzado sobre el estándar "Cherokee".',
+  },
+  {
+    src: '/media/alumnos-accion/clip-clase-03.mp4',
+    poster: '/media/posters/clip-clase-03.webp',
+    title: 'Aplicación de conceptos armónicos',
+    caption: 'Trabajo final de nuestro alumno: chord melody sobre "There Will Never Be Another You".',
+  },
+];
+
+const galleryImages = [
+  {
+    src: '/media/galeria/foto-galeria-01.webp',
+    alt: 'Sesión de clases de jazz y práctica en grupo en Santiago de Chile',
+  },
+  {
+    src: '/media/galeria/foto-galeria-02.webp',
+    alt: 'Clase de armonía aplicada del Método Barry Harris con guitarra jazz',
+  },
+  {
+    src: '/media/galeria/foto-galeria-04.webp',
+    alt: 'Encuentro musical de la Academia de Jazz e Improvisación con estudiantes',
+  },
+  {
+    src: '/media/galeria/foto-galeria-05.webp',
+    alt: 'Práctica presencial de improvisación y acompañamiento jazz en Santiago',
+  },
+  {
+    src: '/media/galeria/foto-iphone-02.webp',
+    alt: 'Ambiente de estudio y ensayo en la Academia de Jazz e Improvisación',
+  },
+  {
+    src: '/media/galeria/captura-galeria-01.webp',
+    alt: 'Participantes conectados durante workshop online en vivo de lenguaje bebop',
+  },
+  {
+    src: '/media/galeria/captura-galeria-02.webp',
+    alt: 'Clase online de Mecanismos Melódicos con alumnos de Chile y Latinoamérica',
+  },
+  {
+    src: '/media/galeria/captura-galeria-03.webp',
+    alt: 'Revisión auditiva y análisis práctico de estándares en sesión en vivo',
+  },
+  {
+    src: '/media/galeria/captura-galeria-04.webp',
+    alt: 'Comunidad hispanohablante estudiando armonía aplicada en vivo por videollamada',
+  },
+  {
+    src: '/media/galeria/captura-galeria-05.webp',
+    alt: 'Cierre de clase grupal online de la Academia de Jazz e Improvisación',
+  },
+];
+
+const categorySummaries = [
+  {
+    slug: '/escuela-de-jazz/',
+    title: 'Escuela de jazz y workshops',
+    text: 'Programas por niveles, clases particulares, sesiones de fin de semana y workshops de Mecanismos Melódicos y Armonía Aplicada.',
+  },
+  {
+    slug: '/formacion-avanzada-jazz/',
+    title: 'Formación avanzada',
+    text: 'Profundización en lenguaje bebop, rearmonización con escalas de 8 notas e improvisación fluida para músicos con experiencia.',
+  },
+  {
+    slug: '/clases-guitarra-jazz/',
+    title: 'Guitarra jazz y comping',
+    text: 'Conducción de voces, acordes de sexta disminuida y líneas melódicas claras en el mástil, online o presencial en Santiago y Viña.',
+  },
+  {
+    slug: '/clases-piano-jazz/',
+    title: 'Piano jazz y voicings',
+    text: 'Voicings de Barry Harris, acompañamiento equilibrado y lenguaje de Bud Powell y Thelonious Monk directamente en el teclado.',
+  },
+  {
+    slug: '/clases-improvisacion-jazz/',
+    title: 'Improvisación para vientos y bajo',
+    text: 'Fraseo swing y bebop para saxofón, trompeta, acordeón y walking bass funcional sobre estándares reales.',
+  },
+  {
+    slug: '/clases-bateria-jazz/',
+    title: 'Batería jazz y tiempo swing',
+    text: 'Pulso vivo, comping melódico e interacción con el resto de la banda en sesiones online y en Santiago.',
+  },
+];
+
+const hasRealEmbed = !isPlaceholder(business.gbp.mapsEmbedUrl);
+const phoneHref = `tel:${business.nap.phoneDisplay.replace(/\s+/g, '')}`;
 ---
 
 <BaseLayout
-  title="Academia de Jazz e Improvisación — Clases de Jazz Online, Santiago y Viña del Mar"
-  description="Academia de Jazz e Improvisación: clases de jazz online en vivo para Chile y países hispanohablantes, y clases presenciales con cita previa en Santiago y Viña del Mar. Método de Barry Harris."
+  title="Academia de Jazz e Improvisación | Escuela de Música y Clases de Jazz en Santiago y Online"
+  description="Academia de Jazz e Improvisación en Santiago de Chile (Barrio Lastarria), Viña del Mar y online en vivo en español. Clases prácticas con el Método Barry Harris."
   canonicalPath="/"
   schemaType="home"
+  faqs={homeFaqs}
 >
-  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-    <p class="font-editorial-label text-xs uppercase text-accent mb-4">
-      {business.brand.tagline}
-    </p>
-    <h1 class="font-editorial-display text-5xl sm:text-7xl text-ink max-w-4xl">
-      {business.brand.name}
-    </h1>
-    <p class="mt-6 text-lg sm:text-xl text-ink/85 max-w-2xl leading-relaxed">
-      {business.brand.description}
-    </p>
+  <!-- 1. Hero / Director -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 border-b-2 border-ink/15">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="font-editorial-label text-xs uppercase text-accent">
+          ESCUELA DE MÚSICA Y JAZZ · SANTIAGO, VIÑA DEL MAR Y ONLINE
+        </p>
+
+        <h1 class="font-editorial-display text-4xl sm:text-5xl lg:text-6xl text-ink leading-[0.98]">
+          Clases de Jazz e Improvisación en Santiago y Online con el Método Barry Harris
+        </h1>
+
+        <p class="text-base sm:text-lg text-ink/85 leading-relaxed max-w-2xl">
+          Deja de memorizar escalas sueltas y aprende a improvisar con lenguaje real desde el
+          primer minuto. En <strong>Academia de Jazz e Improvisación</strong> estudias bebop,
+          armonía aplicada y entrenamiento auditivo, siempre de la mano de tu instrumento.
+        </p>
+
+        <ul class="space-y-2 text-sm sm:text-base text-ink/90 max-w-2xl pt-1">
+          <li class="flex items-start gap-2.5">
+            <span class="text-accent font-bold leading-relaxed shrink-0" aria-hidden="true">•</span>
+            <span>
+              <strong>Todos los instrumentos:</strong> guitarra jazz, piano, bajo, contrabajo,
+              batería, saxofón y más.
+            </span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-accent font-bold leading-relaxed shrink-0" aria-hidden="true">•</span>
+            <span>
+              <strong>Online en vivo</strong> (Chile, Latinoamérica, España y EE. UU.) y presencial
+              con cita previa en Barrio Lastarria (Santiago) y Viña del Mar.
+            </span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-accent font-bold leading-relaxed shrink-0" aria-hidden="true">•</span>
+            <span>
+              <strong>Sesión de Diagnóstico 1 a 1 a costo $0</strong> para evaluar tu nivel y
+              definir tu plan.
+            </span>
+          </li>
+        </ul>
+
+        <div class="pt-2 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href={business.conversion.diagnosticRoute}
+              class="inline-flex items-center justify-center bg-accent text-card font-editorial-label text-xs uppercase px-6 py-3.5 hover:bg-ink transition-colors text-center"
+            >
+              {business.conversion.diagnosticLabel}
+            </a>
+            <a
+              href="#alumnos-en-accion"
+              class="inline-flex items-center justify-center border-2 border-ink text-ink font-editorial-label text-xs uppercase px-5 py-3 hover:bg-ink hover:text-paper transition-colors text-center"
+            >
+              Ver alumnos tocando
+            </a>
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink/75">
+            <a
+              href={business.gbp.newReviewUri}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline underline-offset-4 hover:text-accent transition-colors font-medium"
+            >
+              ★ {business.gbp.rating.toFixed(1)} en Google ({business.gbp.reviewCount} reseñas)
+            </a>{' '}
+            · Alumnos en Santiago (Providencia, Ñuñoa, Las Condes, Lastarria) y Viña del Mar.
+          </p>
+        </div>
+      </div>
+
+      <figure class="lg:col-span-5">
+        <div class="border-2 border-ink bg-card overflow-hidden">
+          <img
+            src="/media/hero/mario-gutierrez.webp"
+            alt="Mario Gutiérrez Tello, director de la Academia de Jazz e Improvisación, durante una clase de guitarra jazz con el Método Barry Harris en Santiago"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto object-cover aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]"
+          />
+        </div>
+        <figcaption class="mt-2 font-editorial-label text-[11px] uppercase text-ink/70">
+          Mario Gutiérrez Tello · Director · Método Barry Harris
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section id="demo-barry-harris" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-16">
-    <Dim7Demo client:visible />
+  <!-- 2. Método Barry Harris + Demo interactiva -->
+  <section
+    id="metodo-barry-harris"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b-2 border-ink/15"
+  >
+    <div class="max-w-3xl space-y-3 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Base pedagógica · Tradición oral
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Método Barry Harris aplicado desde el primer día
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Las cuatro escalas de acordes de 8 notas y las reglas de semitonos ordenan lo que escuchas
+        en el swing y el bebop. Primero se canta en el oído; enseguida se toca sobre un estándar.{' '}
+        <a
+          href="/metodo-barry-harris/"
+          class="text-accent font-semibold underline underline-offset-4 hover:text-ink"
+        >
+          Explora la guía completa del Método Barry Harris
+        </a>.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+      {
+        barryImages.map((img) => (
+          <figure class="editorial-card overflow-hidden flex flex-col">
+            <img
+              src={img.src}
+              alt={img.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-56 object-cover object-top"
+            />
+            <figcaption class="p-4 text-sm text-ink/80 leading-snug">
+              {img.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div id="demo-barry-harris">
+      <Dim7Demo client:visible />
+    </div>
+  </section>
+
+  <!-- 3. Testimonios en video + Reseñas Google Business -->
+  <section
+    id="testimonios"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10"
+  >
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Historias reales · Online y presencial
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Testimonios en video de estudiantes
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Músicos de Chile, México y otros países comparten cómo cambió su forma de escuchar,
+        improvisar y acompañar con el método.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        testimonialVideos.map((video) => (
+          <article class="editorial-card overflow-hidden flex flex-col max-w-[340px] mx-auto w-full">
+            <div class="bg-black aspect-[9/16] overflow-hidden">
+              <video
+                controls
+                preload="none"
+                playsinline
+                poster={video.poster}
+                class="w-full h-full object-contain bg-black"
+              >
+                <source src={video.src} type="video/mp4" />
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
+            </div>
+            <div class="p-4 space-y-1.5 flex-1">
+              <h3 class="font-editorial-display text-xl text-ink leading-tight">
+                {video.title}
+              </h3>
+              <p class="text-sm text-ink/80 leading-snug">
+                {video.caption}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
   <ReviewsStrip />
+
+  <!-- 4. Clases en vivo -->
+  <section
+    id="clases-en-vivo"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b-2 border-ink/15"
+  >
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Así se estudia en la academia
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Clases en vivo de armonía y cromatismos
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Fragmentos reales de sesiones donde aplicamos la escala <MusicalText text="C6 + B°7" parseInline={true} /> y
+        los cromatismos del lenguaje de Charlie Parker directo en el instrumento.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[720px] mx-auto">
+      {
+        liveClassVideos.map((video) => (
+          <article class="editorial-card overflow-hidden flex flex-col max-w-[340px] mx-auto w-full">
+            <div class="bg-black aspect-[9/16] overflow-hidden">
+              <video
+                controls
+                preload="none"
+                playsinline
+                poster={video.poster}
+                class="w-full h-full object-contain bg-black"
+              >
+                <source src={video.src} type="video/mp4" />
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
+            </div>
+            <div class="p-5 space-y-1.5 flex-1">
+              <h3 class="font-editorial-display text-2xl text-ink leading-tight">
+                {video.title}
+              </h3>
+              <p class="text-sm text-ink/80 leading-relaxed">
+                <MusicalText text={video.caption} parseInline={true} />
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 5. Alumnos en acción -->
+  <section
+    id="alumnos-en-accion"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b-2 border-ink/15"
+  >
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Práctica real en cada instrumento
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Alumnos en acción
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Guitarristas, trompetistas y participantes de los workshops Mecanismos Melódicos tocando
+        líneas, acordes y estándares en vivo.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        studentsVideos.map((video) => (
+          <article class="editorial-card overflow-hidden flex flex-col max-w-[340px] mx-auto w-full">
+            <div class="bg-black aspect-[9/16] overflow-hidden">
+              <video
+                controls
+                preload="none"
+                playsinline
+                poster={video.poster}
+                class="w-full h-full object-contain bg-black"
+              >
+                <source src={video.src} type="video/mp4" />
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
+            </div>
+            <div class="p-4 space-y-1.5 flex-1">
+              <h3 class="font-editorial-display text-xl text-ink leading-tight">
+                {video.title}
+              </h3>
+              <p class="text-sm text-ink/80 leading-snug">
+                {video.caption}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 6. Categorías Core (enlaces editoriales cortos) -->
+  <section
+    id="programas"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b-2 border-ink/15"
+  >
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Rutas de estudio
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Programas y clases de jazz
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Elige el área que buscas trabajar en formato online en vivo o presencial con cita previa en
+        Santiago y Viña del Mar.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {
+        categorySummaries.map((cat) => (
+          <article class="editorial-card p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <h3 class="font-editorial-display text-2xl text-ink leading-tight">
+                <a href={cat.slug} class="hover:text-accent transition-colors">
+                  {cat.title}
+                </a>
+              </h3>
+              <p class="text-sm text-ink/80 leading-relaxed">{cat.text}</p>
+            </div>
+            <a
+              href={cat.slug}
+              class="font-editorial-label text-xs uppercase text-accent hover:text-ink underline underline-offset-4 w-fit"
+            >
+              Ver programa →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 7. Galería -->
+  <section
+    id="galeria"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b-2 border-ink/15"
+  >
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Comunidad y sesiones
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Galería de clases presenciales y online
+      </h2>
+      <p class="text-base text-ink/85 leading-relaxed">
+        Registros reales de nuestros encuentros en Santiago y de los workshops en vivo junto a
+        músicos de todo el mundo hispanohablante.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      {
+        galleryImages.map((img) => (
+          <figure class="editorial-card overflow-hidden bg-card">
+            <img
+              src={img.src}
+              alt={img.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-36 sm:h-40 object-cover hover:scale-105 transition-transform duration-300"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 8. Ubicación, NAP, Horarios y Mapa (GBP) -->
+  <section
+    id="ubicacion-y-horarios"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b-2 border-ink/15"
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <div class="space-y-2">
+          <p class="font-editorial-label text-xs uppercase text-accent">
+            Google Business Profile · NAP verificado
+          </p>
+          <h2 class="font-editorial-display text-3xl sm:text-4xl text-ink leading-tight">
+            Ubicación y horarios de atención
+          </h2>
+        </div>
+
+        <div class="editorial-card p-5 space-y-4">
+          <address class="not-italic text-sm text-ink/90 space-y-1.5">
+            <p class="font-semibold text-base text-ink">{business.nap.name}</p>
+            <p>
+              {business.address.display}
+            </p>
+            <p>
+              <a href={phoneHref} class="font-mono hover:text-accent transition-colors">
+                {business.nap.phoneDisplay}
+              </a>
+            </p>
+            <p>
+              <a
+                href={`mailto:${business.brand.email}`}
+                class="hover:text-accent transition-colors break-all"
+              >
+                {business.brand.email}
+              </a>
+            </p>
+            <p class="text-xs text-ink/70 pt-1">{business.nap.serviceType}</p>
+          </address>
+
+          <div class="pt-3 border-t border-ink/15 space-y-1.5">
+            <p class="font-editorial-label text-[11px] uppercase text-accent">Horarios</p>
+            <ul class="text-xs sm:text-sm font-mono text-ink/85 space-y-1">
+              {
+                business.hours.regular.map((entry) => (
+                  <li class="flex justify-between gap-4 border-b border-ink/10 pb-0.5">
+                    <span>{entry.day}</span>
+                    <span>
+                      {entry.open}–{entry.close}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="text-xs text-ink/75 pt-1">
+              <strong class="text-ink">Online:</strong> {business.hours.online}
+            </p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a
+              href={business.gbp.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-ink text-paper font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-accent transition-colors"
+            >
+              Ver en Google Maps
+            </a>
+            <a
+              href={business.gbp.newReviewUri}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border border-ink text-ink font-editorial-label text-xs uppercase px-4 py-2.5 hover:bg-accent hover:border-accent hover:text-card transition-colors"
+            >
+              Reseñas ({business.gbp.rating.toFixed(1)} · {business.gbp.reviewCount})
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="border-2 border-ink bg-card overflow-hidden min-h-[20rem] flex flex-col">
+          {
+            hasRealEmbed ? (
+              <iframe
+                src={business.gbp.mapsEmbedUrl}
+                title="Mapa de Academia de Jazz e Improvisación en Google Maps"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                class="w-full h-80 sm:h-96 border-0"
+              />
+            ) : (
+              <div class="p-8 sm:p-10 flex flex-col justify-center items-start gap-4 flex-1 bg-paper">
+                <p class="font-editorial-label text-xs uppercase text-accent">
+                  Mapa Google Business Profile
+                </p>
+                <p class="font-editorial-display text-2xl sm:text-3xl text-ink leading-tight">
+                  Santiago (Barrio Lastarria), Viña del Mar y clases online
+                </p>
+                <p class="text-sm text-ink/80 max-w-lg leading-relaxed">
+                  Abre nuestra ficha verificada en Google Maps para revisar la ubicación, rutas y
+                  las {business.gbp.reviewCount} reseñas de 5 estrellas de estudiantes.
+                </p>
+                <a
+                  href={business.gbp.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-accent text-card font-editorial-label text-xs uppercase px-5 py-3 hover:bg-ink transition-colors"
+                >
+                  Abrir ficha en Google Maps →
+                </a>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Preguntas frecuentes (rotables desde src/data/faqs.ts) -->
+  <section
+    id="preguntas-frecuentes"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+  >
+    <div class="max-w-3xl space-y-2 mb-8">
+      <p class="font-editorial-label text-xs uppercase text-accent">
+        Dudas comunes
+      </p>
+      <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink leading-tight">
+        Preguntas frecuentes
+      </h2>
+    </div>
+
+    <div class="space-y-3 max-w-4xl">
+      {
+        homeFaqs.map((faq) => (
+          <details class="editorial-card group">
+            <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-semibold text-base sm:text-lg text-ink hover:text-accent transition-colors">
+              <span>{faq.question}</span>
+              <span
+                class="font-mono text-accent text-xl shrink-0 transition-transform group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <div class="px-5 pb-5 pt-0 text-sm sm:text-base text-ink/85 leading-relaxed border-t border-ink/10">
+              <p class="pt-3">{faq.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 10. CTA Final -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-4">
+    <CtaDiagnostico
+      title="Agenda tu Sesión de Diagnóstico gratuita"
+      description="Conversamos 1 a 1 sobre tu instrumento, lo que escuchas hoy y cómo estudiar improvisación y lenguaje bebop con el Método Barry Harris. Online o presencial en Santiago y Viña del Mar."
+    />
+  </div>
 </BaseLayout>

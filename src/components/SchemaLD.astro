@@ -1,5 +1,5 @@
 ---
-import business from '../data/business.json';
+import business, { isPlaceholder } from '../data/business';
 import reviewsData from '../data/reviews.json';
 
 export interface FaqItem {
@@ -55,22 +55,51 @@ const openingHoursSpecification = business.hours.regular.map((entry) => ({
 }));
 
 const sameAs = [
+  business.gbp.profileUrl,
   business.social.instagram,
   business.social.youtube,
   business.social.tiktok,
   business.social.facebook,
-  business.gbp.mapsUri,
-].filter(Boolean);
+].filter((url, index, arr) => Boolean(url) && !isPlaceholder(url) && arr.indexOf(url) === index);
 
 const areaServed = business.nap.serviceAreas.map((area) => ({
   '@type': area.toLowerCase().includes('online') ? 'Place' : 'AdministrativeArea',
   name: area,
 }));
 
+const postalAddress: Record<string, string> = {
+  '@type': 'PostalAddress',
+  addressLocality: business.address.addressLocality,
+  addressRegion: business.address.addressRegion,
+  addressCountry: business.address.addressCountry,
+  ...(!isPlaceholder(business.address.streetAddress)
+    ? { streetAddress: business.address.streetAddress }
+    : {}),
+  ...(!isPlaceholder(business.address.postalCode)
+    ? { postalCode: business.address.postalCode }
+    : {}),
+};
+
+const faqPageNode =
+  faqs.length > 0
+    ? {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
 const orgId = `${business.brand.domain}/#organization`;
 
 const musicSchoolEntity = {
-  '@type': ['MusicSchool', 'EducationalOrganization'],
+  '@type': ['MusicSchool', 'LocalBusiness', 'EducationalOrganization'],
   '@id': orgId,
   name: business.brand.name,
   alternateName: business.brand.shortName,
@@ -79,15 +108,17 @@ const musicSchoolEntity = {
   telephone: business.nap.phoneDisplay,
   foundingDate: business.brand.founded,
   description: business.brand.description,
+  address: postalAddress,
   founder: {
     '@type': 'Person',
     name: business.brand.director,
   },
   areaServed,
-  knowsAbout: business.knowsAbout,
+  knowsAbout: [...business.knowsAbout],
   sameAs,
   hasMap: business.gbp.mapsUri,
   openingHoursSpecification,
+  ...(faqPageNode ? { subjectOf: { '@id': faqPageNode['@id'] } } : {}),
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: reviewsData.averageRating,
@@ -178,19 +209,8 @@ if (type === 'service' && service) {
   });
 }
 
-if (faqs.length > 0) {
-  graph.push({
-    '@type': 'FAQPage',
-    '@id': `${pageUrl}#faq`,
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  });
+if (faqPageNode) {
+  graph.push(faqPageNode);
 }
 
 if (type !== 'home' && breadcrumbs.length > 0) {

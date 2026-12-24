@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import business from '../data/business.json';
+import business, { isPlaceholder } from '../data/business';
 import SchemaLD, {
   type BreadcrumbItem,
   type FaqItem,
@@ -199,6 +199,9 @@ const socialLinks = [
               {business.brand.tagline}
             </p>
             <address class="not-italic text-sm text-paper/85 space-y-1.5 pt-2">
+              <p class="text-paper/90">
+                {business.address.display}
+              </p>
               <p>
                 <a href={phoneHref} class="hover:text-accent transition-colors font-mono">
                   {business.nap.phoneDisplay}
@@ -216,12 +219,12 @@ const socialLinks = [
             </address>
             <div class="pt-2 flex flex-wrap gap-3">
               <a
-                href={business.gbp.mapsUri}
+                href={business.gbp.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="font-editorial-label text-xs uppercase underline underline-offset-4 hover:text-accent transition-colors"
               >
-                Google Maps
+                Google Business / Maps
               </a>
               <a
                 href={business.gbp.newReviewUri}
@@ -229,7 +232,7 @@ const socialLinks = [
                 rel="noopener noreferrer"
                 class="font-editorial-label text-xs uppercase underline underline-offset-4 hover:text-accent transition-colors"
               >
-                Reseña ({business.gbp.rating.toFixed(1)} · {business.gbp.reviewCount})
+                Reseñas ({business.gbp.rating.toFixed(1)} · {business.gbp.reviewCount})
               </a>
             </div>
           </div>
