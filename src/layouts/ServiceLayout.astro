@@ -1,0 +1,442 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import MusicalText from '../components/MusicalText';
+import CtaDiagnostico from '../components/CtaDiagnostico.astro';
+import business from '../content/data/business.json';
+
+export interface Props {
+  entry: CollectionEntry<'services'>;
+  parentCategory?: CollectionEntry<'categories'>;
+  siblingServices: CollectionEntry<'services'>[];
+}
+
+const { entry, parentCategory, siblingServices } = Astro.props;
+const { data, slug } = entry;
+
+const canonicalPath = `/${slug}/`;
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? business.brand.domain;
+const pageUrl = `${siteBase}${canonicalPath}`;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteBase}/` },
+  ...(parentCategory
+    ? [{ name: parentCategory.data.title, url: `${siteBase}/${parentCategory.slug}/` }]
+    : []),
+  { name: data.title, url: pageUrl },
+];
+
+const serviceSchema = {
+  name: data.title,
+  description: data.metaDescription,
+  url: pageUrl,
+  serviceType: parentCategory?.data.gbpCategory ?? 'Clases de jazz',
+  priceCLP: data.priceClp,
+  priceUSD: data.priceUsd,
+};
+
+const chilePayments = business.conversion.paymentMethods.chile.join(' · ');
+const internationalPayments = business.conversion.paymentMethods.international.join(' · ');
+---
+
+<BaseLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath={canonicalPath}
+  schemaType="service"
+  service={serviceSchema}
+  faqs={data.faqs}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Breadcrumbs -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <nav aria-label="Ruta de navegación" class="text-xs font-editorial-label uppercase text-ink/70">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a href="/" class="hover:text-accent transition-colors underline underline-offset-4">
+            Inicio
+          </a>
+        </li>
+        {
+          parentCategory && (
+            <>
+              <li aria-hidden="true" class="text-ink/40">/</li>
+              <li>
+                <a
+                  href={`/${parentCategory.slug}/`}
+                  class="hover:text-accent transition-colors underline underline-offset-4"
+                >
+                  {parentCategory.data.title}
+                </a>
+              </li>
+            </>
+          )
+        }
+        <li aria-hidden="true" class="text-ink/40">/</li>
+        <li class="text-ink" aria-current="page">{data.title}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Hero del servicio con selector CLP / USD -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-12 border-b-2 border-ink/15">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          {
+            data.modality.map((mod) => (
+              <span class="bg-ink text-paper font-editorial-label text-xs uppercase px-3 py-1">
+                {mod}
+              </span>
+            ))
+          }
+          <span class="border border-ink/30 bg-card font-editorial-label text-xs uppercase px-3 py-1 text-ink">
+            {data.level}
+          </span>
+          <span class="border border-ink/30 bg-card font-editorial-label text-xs uppercase px-3 py-1 text-ink">
+            {data.duration}
+          </span>
+        </div>
+
+        <h1 class="font-editorial-display text-4xl sm:text-6xl text-ink leading-[0.96]">
+          {data.h1}
+        </h1>
+
+        <p class="text-lg sm:text-xl text-ink/85 leading-relaxed">
+          <MusicalText text={data.summary} parseInline={true} />
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+          <a
+            href={business.conversion.diagnosticRoute}
+            class="inline-flex items-center justify-center bg-accent text-card font-editorial-label text-xs uppercase px-6 py-3.5 hover:bg-ink transition-colors text-center"
+          >
+            {business.conversion.diagnosticLabel}
+          </a>
+          <a
+            href={business.nap.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-ink text-ink font-editorial-label text-xs uppercase px-5 py-3.5 hover:bg-ink hover:text-paper transition-colors text-center"
+          >
+            WhatsApp directo
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjeta de inversión con selector CLP / USD en JS vanilla -->
+      <aside
+        class="lg:col-span-5 editorial-card p-6 sm:p-7 space-y-5 border-2 border-ink"
+        aria-label="Valores y medios de pago"
+        data-currency-widget
+      >
+        <div class="flex items-center justify-between gap-3 border-b border-ink/15 pb-4">
+          <p class="font-editorial-label text-xs uppercase text-ink/75">
+            Inversión referencial
+          </p>
+          <div
+            class="inline-flex border border-ink"
+            role="group"
+            aria-label="Selector de moneda"
+          >
+            <button
+              type="button"
+              data-currency-btn="CLP"
+              aria-pressed="true"
+              class="font-editorial-label text-xs uppercase px-3 py-1.5 bg-ink text-paper transition-colors cursor-pointer"
+            >
+              CLP
+            </button>
+            <button
+              type="button"
+              data-currency-btn="USD"
+              aria-pressed="false"
+              class="font-editorial-label text-xs uppercase px-3 py-1.5 bg-card text-ink hover:text-accent transition-colors cursor-pointer"
+            >
+              USD
+            </button>
+          </div>
+        </div>
+
+        <div data-currency-panel="CLP" class="space-y-2">
+          <p class="font-editorial-display text-4xl sm:text-5xl text-ink leading-none">
+            {data.priceClp}
+          </p>
+          <p class="text-xs font-mono text-ink/70">
+            Medios de pago en Chile: {chilePayments}
+          </p>
+        </div>
+
+        <div data-currency-panel="USD" hidden class="space-y-2">
+          <p class="font-editorial-display text-4xl sm:text-5xl text-ink leading-none">
+            {data.priceUsd}
+          </p>
+          <p class="text-xs font-mono text-ink/70">
+            Medios de pago internacional: {internationalPayments}
+          </p>
+        </div>
+
+        <ul class="pt-3 border-t border-ink/15 space-y-2 text-sm text-ink/85">
+          <li class="flex justify-between gap-3">
+            <span class="text-ink/65 font-mono text-xs uppercase">Duración</span>
+            <span class="font-semibold text-right">{data.duration}</span>
+          </li>
+          <li class="flex justify-between gap-3">
+            <span class="text-ink/65 font-mono text-xs uppercase">Nivel</span>
+            <span class="font-semibold text-right">{data.level}</span>
+          </li>
+          <li class="flex justify-between gap-3">
+            <span class="text-ink/65 font-mono text-xs uppercase">Horario online</span>
+            <span class="font-semibold text-right text-xs">{business.hours.online}</span>
+          </li>
+        </ul>
+
+        <p class="text-xs text-ink/65 leading-relaxed">
+          Valores referenciales. Confirmamos tu frecuencia y modalidad en la sesión de diagnóstico sin costo.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bloques claros mobile-first: Qué vas a trabajar / Para quién es -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="editorial-card p-6 sm:p-8 space-y-4">
+        <p class="font-editorial-label text-xs uppercase text-accent">
+          Práctica directa
+        </p>
+        <h2 class="font-editorial-display text-3xl sm:text-4xl text-ink leading-tight">
+          Qué vas a trabajar con tu instrumento
+        </h2>
+        <ul class="space-y-3 text-sm sm:text-base text-ink/85 leading-relaxed">
+          {
+            data.whatYouLearn.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 inline-block w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                <span>
+                  <MusicalText text={item} parseInline={true} />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="editorial-card p-6 sm:p-8 space-y-4">
+        <p class="font-editorial-label text-xs uppercase text-accent">
+          Perfil del estudiante
+        </p>
+        <h2 class="font-editorial-display text-3xl sm:text-4xl text-ink leading-tight">
+          Para quién es
+        </h2>
+        <ul class="space-y-3 text-sm sm:text-base text-ink/85 leading-relaxed">
+          {
+            data.forWho.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 inline-block w-2 h-2 bg-ink shrink-0" aria-hidden="true" />
+                <span>
+                  <MusicalText text={item} parseInline={true} />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Caja editorial: Enfoque musical del método + espacio reservado ScoreCard (Corte 4) -->
+  {
+    data.musicalFocus && (
+      <section
+        aria-label="Enfoque musical del método"
+        class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-12"
+      >
+        <article class="bg-card border-2 border-ink p-6 sm:p-8 lg:p-10 space-y-5 relative">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-ink/15 pb-4">
+            <p class="font-editorial-label text-xs uppercase text-accent">
+              Enfoque musical del método · Barry Harris
+            </p>
+            <span class="font-mono text-xs text-ink/60">
+              “La teoría no se lee, se toca”
+            </span>
+          </div>
+
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="font-editorial-display text-3xl sm:text-4xl text-ink leading-tight">
+              <MusicalText text={data.musicalFocus.title} parseInline={true} />
+            </h2>
+            <p class="text-base text-ink/85 leading-relaxed">
+              <MusicalText text={data.musicalFocus.note} parseInline={true} />
+            </p>
+          </div>
+
+          {data.musicalFocus.chords.length > 0 && (
+            <div class="flex flex-wrap gap-2 pt-1" aria-label="Cifrados y grados de referencia">
+              {data.musicalFocus.chords.map((chord) => (
+                <span class="inline-flex items-center bg-paper border border-ink/30 px-3 py-1.5 text-sm font-semibold text-ink">
+                  <MusicalText text={chord} />
+                </span>
+              ))}
+            </div>
+          )}
+
+          <!-- Contenedor reservado para ScoreCard interactivo (Corte 4) -->
+          <div
+            data-scorecard-slot
+            class="mt-4 border border-dashed border-ink/35 bg-paper/70 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+          >
+            <span class="font-editorial-label text-xs uppercase text-ink/70">
+              Partitura interactiva ScoreCard
+            </span>
+            <span class="font-mono text-xs text-ink/60">
+              Audio y pentagrama VexFlow disponibles próximamente en el estudio interactivo.
+            </span>
+          </div>
+        </article>
+      </section>
+    )
+  }
+
+  <!-- Contenido Markdown adicional -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-12">
+    <div
+      class="max-w-3xl space-y-5 text-base sm:text-[1.0625rem] leading-relaxed text-ink/90
+        [&_h2]:font-editorial-display [&_h2]:text-3xl [&_h2]:sm:text-4xl [&_h2]:text-ink [&_h2]:pt-6 [&_h2]:leading-tight
+        [&_h3]:font-editorial-label [&_h3]:text-sm [&_h3]:uppercase [&_h3]:text-accent [&_h3]:pt-4
+        [&_p]:leading-relaxed
+        [&_a]:text-accent [&_a]:font-semibold [&_a]:underline [&_a]:decoration-accent/60 [&_a]:underline-offset-4 hover:[&_a]:text-ink hover:[&_a]:decoration-ink
+        [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2
+        [&_strong]:text-ink [&_strong]:font-semibold"
+    >
+      <slot />
+    </div>
+  </section>
+
+  <!-- Bloque FAQ en párrafos claros (chunks) para lectura y buscadores de IA -->
+  {
+    data.faqs.length > 0 && (
+      <section
+        aria-label="Preguntas frecuentes"
+        class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 border-t-2 border-ink/15"
+      >
+        <div class="max-w-4xl">
+          <p class="font-editorial-label text-xs uppercase text-accent mb-2">
+            Preguntas frecuentes
+          </p>
+          <h2 class="font-editorial-display text-3xl sm:text-5xl text-ink mb-8">
+            Respuestas directas antes de empezar
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {data.faqs.map((faq) => (
+              <article class="editorial-card p-6 space-y-2.5">
+                <h3 class="font-semibold text-base sm:text-lg text-ink leading-snug">
+                  <MusicalText text={faq.question} parseInline={true} />
+                </h3>
+                <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                  <MusicalText text={faq.answer} parseInline={true} />
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Navegación interna: categoría padre + otros servicios hermanos -->
+  <section
+    aria-label="Otros programas relacionados"
+    class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 border-t-2 border-ink/15 space-y-6"
+  >
+    {
+      parentCategory && (
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-sm sm:text-base text-ink/85">
+            Este programa forma parte de{' '}
+            <a
+              href={`/${parentCategory.slug}/`}
+              class="text-accent font-semibold underline underline-offset-4 hover:text-ink"
+            >
+              {parentCategory.data.title}
+            </a>
+            .
+          </p>
+          <a
+            href={`/${parentCategory.slug}/`}
+            class="font-editorial-label text-xs uppercase text-ink hover:text-accent underline underline-offset-4 whitespace-nowrap"
+          >
+            ← Volver a la categoría
+          </a>
+        </div>
+      )
+    }
+
+    {
+      siblingServices.length > 0 && (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {siblingServices.map((sibling) => (
+            <article class="editorial-card p-6 flex flex-col justify-between gap-4 hover:border-ink transition-colors">
+              <div class="space-y-2">
+                <p class="font-editorial-label text-[0.6875rem] uppercase text-accent">
+                  Otro programa en la misma área
+                </p>
+                <h3 class="font-editorial-display text-2xl text-ink leading-tight">
+                  <a
+                    href={`/${sibling.slug}/`}
+                    class="hover:text-accent transition-colors"
+                  >
+                    {sibling.data.title}
+                  </a>
+                </h3>
+                <p class="text-sm text-ink/80 leading-relaxed">
+                  {sibling.data.summary}
+                </p>
+              </div>
+              <a
+                href={`/${sibling.slug}/`}
+                class="font-editorial-label text-xs uppercase text-accent hover:text-ink underline underline-offset-4 w-fit"
+              >
+                Explorar programa →
+              </a>
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <!-- CTA Diagnóstico -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-4">
+    <CtaDiagnostico />
+  </div>
+
+  <!-- Selector de moneda CLP / USD en JS vanilla mínimo -->
+  <script is:inline>
+    document.querySelectorAll('[data-currency-widget]').forEach((widget) => {
+      const buttons = widget.querySelectorAll('[data-currency-btn]');
+      const panels = widget.querySelectorAll('[data-currency-panel]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-currency-btn');
+
+          buttons.forEach((b) => {
+            const isActive = b.getAttribute('data-currency-btn') === selected;
+            b.setAttribute('aria-pressed', String(isActive));
+            b.classList.toggle('bg-ink', isActive);
+            b.classList.toggle('text-paper', isActive);
+            b.classList.toggle('bg-card', !isActive);
+            b.classList.toggle('text-ink', !isActive);
+          });
+
+          panels.forEach((panel) => {
+            const isMatch = panel.getAttribute('data-currency-panel') === selected;
+            panel.hidden = !isMatch;
+          });
+        });
+      });
+    });
+  </script>
+</BaseLayout>

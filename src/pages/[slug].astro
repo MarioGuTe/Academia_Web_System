@@ -1,0 +1,100 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CategoryLayout from '../layouts/CategoryLayout.astro';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+
+type StaticPathProps =
+  | {
+      kind: 'category';
+      entry: CollectionEntry<'categories'>;
+      childServices: CollectionEntry<'services'>[];
+    }
+  | {
+      kind: 'service';
+      entry: CollectionEntry<'services'>;
+      parentCategory?: CollectionEntry<'categories'>;
+      siblingServices: CollectionEntry<'services'>[];
+    };
+
+export async function getStaticPaths() {
+  const normalizeSlug = (value: string): string => value.replace(/^\/+|\/+$/g, '');
+  const categories = await getCollection('categories');
+  const services = await getCollection('services');
+
+  const seenSlugs = new Set<string>();
+  const registerSlug = (slug: string, kind: string) => {
+    if (seenSlugs.has(slug)) {
+      throw new Error(
+        `Colisión de ruta plana detectada en /${slug}/ (${kind}). Cada categoría y servicio debe tener un slug único.`
+      );
+    }
+    seenSlugs.add(slug);
+  };
+
+  const categoryBySlug = new Map(categories.map((cat) => [normalizeSlug(cat.slug), cat]));
+  const serviceBySlug = new Map(services.map((svc) => [normalizeSlug(svc.slug), svc]));
+
+  const categoryPaths = categories.map((entry) => {
+    const slug = normalizeSlug(entry.slug);
+    registerSlug(slug, 'categories');
+
+    const childServices = entry.data.serviceSlugs
+      .map((childSlug) => serviceBySlug.get(normalizeSlug(childSlug)))
+      .filter((item): item is CollectionEntry<'services'> => Boolean(item));
+
+    return {
+      params: { slug },
+      props: {
+        kind: 'category' as const,
+        entry,
+        childServices,
+      } satisfies StaticPathProps,
+    };
+  });
+
+  const servicePaths = services.map((entry) => {
+    const slug = normalizeSlug(entry.slug);
+    registerSlug(slug, 'services');
+
+    const parentKey = normalizeSlug(entry.data.categorySlug);
+    const parentCategory = categoryBySlug.get(parentKey);
+
+    const siblingServices = services.filter(
+      (svc) =>
+        normalizeSlug(svc.slug) !== slug &&
+        normalizeSlug(svc.data.categorySlug) === parentKey
+    );
+
+    return {
+      params: { slug },
+      props: {
+        kind: 'service' as const,
+        entry,
+        parentCategory,
+        siblingServices,
+      } satisfies StaticPathProps,
+    };
+  });
+
+  return [...categoryPaths, ...servicePaths];
+}
+
+const props = Astro.props as StaticPathProps;
+const { Content } = await props.entry.render();
+---
+
+{
+  props.kind === 'category' ? (
+    <CategoryLayout entry={props.entry} childServices={props.childServices}>
+      <Content />
+    </CategoryLayout>
+  ) : (
+    <ServiceLayout
+      entry={props.entry}
+      parentCategory={props.parentCategory}
+      siblingServices={props.siblingServices}
+    >
+      <Content />
+    </ServiceLayout>
+  )
+}
