@@ -103,7 +103,6 @@ function renderStars(rating: number): string {
     <!-- Carrusel horizontal nativo (1 móvil, 2 tablet, 3 escritorio) -->
     <div
       class="reviews-track flex items-start overflow-x-auto gap-5 pb-2 scroll-smooth"
-      role="list"
       aria-label="Carrusel de reseñas de estudiantes"
       tabindex="0"
       data-reviews-track
@@ -111,7 +110,6 @@ function renderStars(rating: number): string {
       {
         orderedReviews.map((review, index) => (
           <article
-            role="listitem"
             class="editorial-card shrink-0 snap-start w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] min-h-[15rem] p-5 flex flex-col justify-between gap-4"
             data-review-card
           >
@@ -125,7 +123,7 @@ function renderStars(rating: number): string {
                 </span>
                 <time
                   datetime={review.date}
-                  class="font-editorial-label text-[11px] uppercase text-ink/55"
+                  class="font-editorial-label text-[11px] uppercase text-ink/75"
                 >
                   {formatDate(review.date)}
                 </time>
@@ -150,7 +148,7 @@ function renderStars(rating: number): string {
 
             <footer class="pt-3 border-t border-ink/10 flex items-center justify-between gap-2">
               <span class="font-semibold text-sm text-ink">{review.author}</span>
-              <span class="font-editorial-label text-[10px] uppercase text-ink/55">
+              <span class="font-editorial-label text-[10px] uppercase text-ink/75">
                 Google
               </span>
             </footer>

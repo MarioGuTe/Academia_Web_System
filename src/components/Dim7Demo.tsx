@@ -395,6 +395,7 @@ export default function Dim7Demo() {
           <div
             ref={staveRef}
             className="flex items-center justify-center min-h-[148px]"
+            role="img"
             aria-label={`Pentagrama del acorde ${activePreset.chordSymbol}`}
           />
 

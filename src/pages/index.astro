@@ -510,7 +510,7 @@ const phoneHref = `tel:${business.nap.phoneDisplay.replace(/\s+/g, '')}`;
               href={cat.slug}
               class="font-editorial-label text-xs uppercase text-accent hover:text-ink underline underline-offset-4 w-fit"
             >
-              Ver programa →
+              Ver programa →<span class="sr-only"> de {cat.title}</span>
             </a>
           </article>
         ))

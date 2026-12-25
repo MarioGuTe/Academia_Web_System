@@ -7,7 +7,7 @@ export default {
         paper: '#E8E6DE',
         card: '#F4F1EA',
         ink: '#1A1917',
-        accent: '#fd591f',
+        accent: '#BF360C',
       },
       fontFamily: {
         display: ['"Passion One"', 'Impact', 'sans-serif'],
